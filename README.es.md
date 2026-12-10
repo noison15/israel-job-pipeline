@@ -8,6 +8,8 @@ hablan hebreo con fluidez**.
 Está pensado para correr con un agente de IA (Claude Code o similar) manejando un
 navegador, pero las herramientas en Python funcionan por separado.
 
+**¿Nunca hiciste esto? Empieza por [EMPEZAR-AQUI.md](EMPEZAR-AQUI.md)** — una guía paso a paso que no asume que sepas programar ni que hayas usado una IA antes.
+
 ## Por qué existe
 
 Si buscas trabajo en Israel en inglés ya conoces la sensación: decenas de avisos
@@ -29,6 +31,7 @@ Este repo codifica eso, más la mecánica de efectivamente mandar postulaciones.
 ## Qué contiene
 
 ```
+EMPEZAR-AQUI.md           Instalación paso a paso para no técnicos
 SKILL.md                  El procedimiento, escrito para un agente de IA
 profile.example.json      Tus datos y reglas de filtro — cópialo y rellénalo
 seen.example.json         Historial de postulaciones, para no duplicar
@@ -45,10 +48,17 @@ reference/
 
 ## Arranque rápido
 
+**La vía fácil** (sin terminal): descarga el zip, descomprímelo, conecta la
+carpeta a la app de escritorio de Claude y pega el mensaje que está en
+[EMPEZAR-AQUI.md](EMPEZAR-AQUI.md). La IA te entrevista y se configura sola. No
+hay nada que editar a mano.
+
+**Si trabajas con terminal:**
+
 ```bash
 git clone <este repo> && cd israel-job-pipeline
 pip install reportlab pypdf          # pdftotext viene en poppler-utils
-cp profile.example.json profile.json # después rellénalo
+cp profile.example.json profile.json # o deja que la IA te entreviste y lo rellene
 cp seen.example.json seen.json
 ```
 

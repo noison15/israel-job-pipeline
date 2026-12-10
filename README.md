@@ -8,6 +8,8 @@ A job-search and application pipeline for people looking for work in Israel who
 It is built to run with an AI agent (Claude Code or similar) driving a browser,
 but the Python tools work standalone.
 
+**New to this? Start with [GETTING-STARTED.md](GETTING-STARTED.md)** — a step-by-step setup guide that assumes no coding and no prior AI experience.
+
 ## Why this exists
 
 If you job-hunt in Israel in English, you already know the feeling: dozens of
@@ -28,6 +30,7 @@ This repo encodes that, plus the mechanics of actually getting applications sent
 ## What's in it
 
 ```
+GETTING-STARTED.md        Step-by-step setup for non-technical users
 SKILL.md                  The procedure, written for an AI agent
 profile.example.json      Your details and filter rules — copy and fill in
 seen.example.json         Application history, to prevent duplicates
@@ -44,10 +47,17 @@ reference/
 
 ## Quick start
 
+**The easy way** (no terminal): download the zip, unzip it, connect the folder to
+the Claude desktop app, and paste in the prompt from
+[GETTING-STARTED.md](GETTING-STARTED.md). The AI interviews you and sets itself
+up. Nothing to configure by hand.
+
+**If you work in a terminal:**
+
 ```bash
 git clone <this repo> && cd israel-job-pipeline
 pip install reportlab pypdf          # pdftotext comes from poppler-utils
-cp profile.example.json profile.json # then fill it in
+cp profile.example.json profile.json # or let the AI interview you and fill it
 cp seen.example.json seen.json
 ```
 

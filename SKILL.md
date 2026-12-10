@@ -24,10 +24,21 @@ Two practical consequences:
 
 ## Setup
 
-1. `cp profile.example.json profile.json` and fill in the candidate's real
-   details. Nothing works until this exists.
-2. `cp seen.example.json seen.json`. Load any past applications into it.
-3. Dependencies: `python3`, `pdftotext` (poppler), `reportlab`, `pypdf`.
+Assume the person is not technical and has never done this. **Do not ask them to
+edit JSON.** Interview them and write the files yourself.
+
+1. If `profile.json` doesn't exist, copy `profile.example.json` to it and
+   **interview the person** for every field: name, contact details, city,
+   education, languages and level, years of experience, target roles. Ask for
+   anything missing rather than guessing. Read their existing CV if they share
+   one, but confirm the details with them — CVs go stale.
+2. Copy `seen.example.json` to `seen.json`. If they've applied anywhere already,
+   ask and load it in.
+3. Check dependencies: `python3`, `pdftotext` (poppler), `reportlab`, `pypdf`.
+   Install what's missing instead of telling them to.
+
+Be blunt with them about language level. Someone who overstates their Hebrew
+gets filtered out on first calls for weeks before noticing.
 
 ## Rules that don't bend
 
