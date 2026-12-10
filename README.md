@@ -1,0 +1,85 @@
+# Israel Job Pipeline
+
+*[Español](README.es.md)*
+
+A job-search and application pipeline for people looking for work in Israel who
+**don't speak fluent Hebrew**.
+
+It is built to run with an AI agent (Claude Code or similar) driving a browser,
+but the Python tools work standalone.
+
+## Why this exists
+
+If you job-hunt in Israel in English, you already know the feeling: dozens of
+promising listings, and almost all of them end at the same line.
+
+A sweep of ~45 sales roles posted in Israel over one week broke down like this:
+
+- **Fluent or native Hebrew required** — the large majority
+- Too many years of experience — a handful
+- Outside Israel, or already closed — the rest
+
+Experience was almost never the blocker. **Hebrew was.** Knowing that changes how
+you search: you filter on language first, and you stop burning hours on listings
+that were never open to you.
+
+This repo encodes that, plus the mechanics of actually getting applications sent.
+
+## What's in it
+
+```
+SKILL.md                  The procedure, written for an AI agent
+profile.example.json      Your details and filter rules — copy and fill in
+seen.example.json         Application history, to prevent duplicates
+tools/
+  extract_linkedin.js     Scrape LinkedIn results into structured JSON
+  screen.py               Filter and score postings against your hard rules
+  cv_lib.py               One-page ATS-friendly CV builder (ReportLab)
+  ats_check.py            Verify a CV's text layer before you send it
+reference/
+  sources.md              Israeli job boards ranked by what actually works
+  ats-forms.md            Field maps for Comeet, BambooHR, Greenhouse, Lever
+  linkedin.md             LinkedIn scraping and Easy Apply automation
+```
+
+## Quick start
+
+```bash
+git clone <this repo> && cd israel-job-pipeline
+pip install reportlab pypdf          # pdftotext comes from poppler-utils
+cp profile.example.json profile.json # then fill it in
+cp seen.example.json seen.json
+```
+
+Point your agent at `SKILL.md` and give it a job board to sweep.
+
+Standalone, the two useful pieces are:
+
+```bash
+python3 tools/screen.py jobs.json       # filter a batch of scraped postings
+python3 tools/ats_check.py path/CV.pdf  # verify a CV before sending it
+```
+
+## The rules it enforces
+
+These exist because each one comes from a real mistake:
+
+- One tailored CV per posting — never a generic one
+- Never invent experience, metrics, or personal details; ask or look them up
+- Check your application history before every submission (duplicates happen)
+- Max 2 applications per company
+- Answer screening questions honestly, even when it disqualifies you
+- **Never let the agent tick a captcha** — that's yours to do
+- Don't reject a sales role for "native English"; apply anyway
+- Don't reject a Monday–Friday week — in Israel that signals an
+  internationally-oriented employer, and it's an interview conversation
+
+## Privacy
+
+`profile.json` and `seen.json` are gitignored. Keep your personal data out of
+commits.
+
+## License
+
+MIT. Use it, fork it, adapt it to another market — the structure holds anywhere a
+language requirement is the real gatekeeper.

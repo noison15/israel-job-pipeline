@@ -1,0 +1,38 @@
+{
+  "_comment": "Copia este archivo a profile.json y rellénalo. Nada del pipeline funciona hasta que esté completo.",
+
+  "identity": {
+    "full_name": "NOMBRE APELLIDO",
+    "email": "tu@email.com",
+    "phone": "+000 00-000-0000",
+    "linkedin": "linkedin.com/in/tu-perfil",
+    "city": "Ciudad, País",
+    "cv_filename": "Nombre_Apellido_CV.pdf"
+  },
+
+  "education": [
+    ["Universidad — Título (en curso)", "Ciudad | 2026 – Presente", 0.68,
+     "Una línea de contenido relevante del programa."],
+    ["Universidad — Título anterior", "Ciudad | 2020 – 2024", 0.71,
+     "Una línea de enfoque o distinción."]
+  ],
+
+  "rules": {
+    "_comment": "Estos son los filtros duros. Ajústalos a tu situación.",
+    "location_regex": "israel|tel aviv|ramat gan|herzliya|petah|raanana|bnei brak|haifa|jerusalem",
+    "allow_remote": true,
+    "blocking_language_regex": "(fluent|native|full professional|business[- ]level|mother tongue)[^.]{0,40}hebrew|hebrew[^.]{0,40}(fluent|native|mandatory|must|business level)",
+    "acceptable_language_regex": "hebrew[^.]{0,30}(basic|advantage|plus|nice to have)",
+    "max_years_sales_role": 3,
+    "max_years_other_role": 2,
+    "reject_commission_only": true,
+    "max_applications_per_company": 2,
+    "bonus_regex": "spanish|latam|iberia|south america",
+    "bonus_points": 30,
+    "near_home_regex": "ramat gan|givatayim|tel aviv",
+    "do_not_reject_for": [
+      "native English en roles de ventas: anótalo pero postula igual",
+      "jornada lunes a viernes: se negocia en la entrevista, no es motivo de descarte"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "_comment": "Copia a seen.json. Clave = nombre de empresa en minusculas; valor = cuantas veces postulaste. El pipeline lo consulta ANTES de cada envio para no duplicar.",
+  "applied": {
+    "ejemplo empresa": 1
+  },
+  "ruled_out": {
+    "otra empresa": "exige hebreo fluido"
+  }
+}
