@@ -1,6 +1,6 @@
 # Israel Job Pipeline
 
-*[English](README.md)*
+🇪🇸 **Español** (esta página) · 🇬🇧 [Read in English](README.md)
 
 Un pipeline de búsqueda y postulación a empleos en Israel para quienes **no
 hablan hebreo con fluidez**.

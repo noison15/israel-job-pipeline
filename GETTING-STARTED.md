@@ -1,6 +1,6 @@
 # Start here
 
-*[Versión en español](EMPEZAR-AQUI.md)*
+🇬🇧 **English** (this page) · 🇪🇸 [Leer en español](EMPEZAR-AQUI.md)
 
 This guide assumes you have **never** used an AI for anything like this. No coding
 required. If you get stuck at any step, copy the error and paste it to the AI —

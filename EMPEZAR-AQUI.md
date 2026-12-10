@@ -1,6 +1,6 @@
 # Empezar desde cero
 
-*[English version](GETTING-STARTED.md)*
+🇪🇸 **Español** (esta página) · 🇬🇧 [Read in English](GETTING-STARTED.md)
 
 Esta guía asume que **nunca** has usado una IA para algo así. No hace falta saber
 programar. Si en algún paso te pierdes, copia el mensaje de error y pégaselo a la
