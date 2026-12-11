@@ -1,40 +1,122 @@
-# Fuentes de vacantes en Israel, ordenadas por rendimiento real
+# Where to look for jobs in Israel
 
-Medido sobre barridos reales. "Rendimiento" = vacantes que sobreviven al filtro
-de hebreo, no vacantes totales.
+Ranked by what actually produced usable results, not by how many listings each
+one has. "Usable" = survives a Hebrew-requirement filter.
 
-## Las que funcionan
+---
 
-| Fuente | Por qué | Cómo leerla |
-|---|---|---|
-| **jobs.secrettelaviv.com** | La mejor con diferencia: es un board para angloparlantes y **publica el nivel de hebreo requerido en cada aviso**, como campo estructurado. | Navegador o WebFetch. Postula con su propio formulario (wpjb). |
-| **LinkedIn Jobs** | Volumen máximo y avisos de pocas horas. Requiere sesión iniciada. | Navegador + `tools/extract_linkedin.js`. Ver `reference/linkedin.md`. |
-| **nbn.org.il/jobboard** (Nefesh B'Nefesh) | Orientado a olim, muchos roles sin hebreo. | WebFetch funciona. |
-| **janglo.net** | Comunidad angloparlante. Volumen bajo pero limpio. | WebFetch funciona. |
-| **builtin.com** | Agrega empresas tech; a veces muestra avisos que ya no están en el ATS de la empresa. **Verificar siempre contra el board original.** | WebFetch funciona. |
+## Tier 1 — the ones that pay off
 
-## Las que estorban
+### jobs.secrettelaviv.com
+**The single best source for an English-speaking candidate.** It is a board for
+English speakers in Israel and it publishes the **required Hebrew level as a
+structured field on every ad** — Basic / Conversational / Fluent / Native. No
+other board does this, and it is exactly the filter you need.
 
-| Fuente | Problema |
+- Browse by category from the top nav (Sales, Account Management, Marketing,
+  Product, Operations, Data, Engineering, Entry Level).
+- Individual ads live at `jobs.secrettelaviv.com/job/<slug>/`.
+- Apply through its own form (wpjb) — see `ats-forms.md`.
+- Category URLs change; navigate from the homepage nav rather than guessing.
+- Pages 1-6 cover roughly the last two weeks.
+
+### LinkedIn Jobs
+Maximum volume and the freshest listings (ads minutes old). Requires a
+logged-in session in the browser. Full scraping and Easy Apply notes in
+`linkedin.md`.
+
+Useful URL parameters:
+
+| Parameter | Meaning |
 |---|---|
-| **AllJobs** | Requiere suscripción VIP para ver el aviso completo. |
-| **Drushim, Jobmaster** | Mayoritariamente en hebreo, y bloquean el fetch automatizado. |
-| **jobify360, mploy y otros agregadores** | Copias en caché sin fecha. Útiles para *descubrir* que una vacante existe, nunca para verificar que sigue abierta. |
-| **fintechfans.com** | Listado israelí desactualizado (avisos de 2017-2018). No usar. |
+| `f_TPR=r86400` | posted in the last 24 h |
+| `f_TPR=r172800` | last 48 h |
+| `f_TPR=r604800` | last 7 days |
+| `sortBy=DD` | sort by date, newest first |
+| `f_E=1,2` | entry level + associate |
+| `start=25` | page 2 (then 50, 75…) |
+| `location=Israel` | country-wide |
 
-## Advertencia sobre subagentes
+**Don't over-filter with `f_E`.** Experience filters hide roles that ask for
+2-3 years, which are often exactly right for someone with ~2 years. Sweep wide,
+filter in code.
 
-Los subagentes **no pueden leer boards ATS** (Greenhouse, Lever, Comeet): el proxy
-de salida devuelve 403. Comprobado. Úsalos solo para fuentes que WebFetch sí abre
-(Secret TLV, NBN, Janglo, builtin). Para cualquier ATS, usa el navegador.
+### Company ATS boards
+When a listing names a company, go to its own board. It is the only place the
+posting is definitely current, and it often carries roles that never reach the
+aggregators.
 
-Los subagentes de barrido deberían correr en un modelo barato: es trabajo de
-extracción, no de criterio, sobre todo si el filtrado lo hace `screen.py`.
+| ATS | URL shape | Notes |
+|---|---|---|
+| Comeet | `comeet.com/jobs/<company>/<uid>` or `<company>.com/careers-apply/...` | Very common in Israeli startups |
+| Greenhouse | `job-boards.greenhouse.io/<company>` | EU tenants: `job-boards.eu.greenhouse.io` |
+| Lever | `jobs.lever.co/<company>` | 404 = the role is closed, no redirect |
+| BambooHR | `<company>.bamboohr.com/careers` | Mid-size Israeli companies |
+| Ashby | `jobs.ashbyhq.com/<company>` | |
+| Niloos | Hebrew-market recruiter platform | Ads usually in Hebrew |
+| Symplicity | `<university>-csm.symplicity.com` | University career boards |
 
-## Verificación obligatoria
+---
 
-Antes de dar una vacante por viva, **abre el aviso original**. En un solo día de
-trabajo aparecieron: un rol que ya no estaba en el board de la empresa, un enlace
-de Lever que devolvía 404, y varias copias en caché sin fecha que parecían
-abiertas. Un agregador que dice "publicado hace 2 días" puede estar mostrando una
-captura de hace dos meses.
+## Tier 2 — worth a pass
+
+### nbn.org.il/jobboard (Nefesh B'Nefesh)
+Aimed at olim, so a higher share of Hebrew-free roles. Many are posted through
+NBN's own recruitment arm without naming the employer. Readable with a plain
+fetch.
+
+### janglo.net
+English-speaking community board. Low volume, little noise.
+
+### builtin.com
+Aggregates tech companies and is easy to read. **Its listings go stale:** roles
+appear there that are no longer on the company's own board. Always confirm
+against the ATS before investing in a tailored CV.
+
+### University career boards (Symplicity)
+If the candidate is a student or alum, this is an underused channel: fewer
+applicants per posting, and many roles are built around part-time study.
+
+### jobsinforex.com
+Only if targeting forex, fintech, payments or iGaming. Its Israel section is
+small — a sales-category filter returned about ten roles total.
+
+---
+
+## Tier 3 — blocked, paywalled or stale
+
+| Source | Problem |
+|---|---|
+| **AllJobs** | Needs a paid VIP subscription to see the full ad. Search results show enough to identify a role but not to qualify it. |
+| **Drushim, Jobmaster** | Mostly Hebrew, and they block automated fetching. |
+| **Glassdoor, Indeed** | Their job alert emails are useful as a discovery trigger; the sites themselves resist scraping. Subscribe to alerts and work from the email. |
+| **jobify360, jobswipe, jobgether, welcometothejungle, wellfound** | Undated cached copies. Fine for discovering that a role exists; never trust them that it is open. |
+| **fintechfans.com** | Its Israel listings are from 2017-2018. Do not use. |
+
+---
+
+## Set up alerts, don't just sweep
+
+Speed is a real constraint. A role that matched perfectly — 1-2 years, native
+Spanish, CALA territory — appeared and disappeared inside one day.
+
+Set job alerts on LinkedIn, Secret Tel Aviv, Glassdoor and Indeed for the
+target titles. The alert emails arrive in the inbox, which makes them cheap to
+check daily and turns a weekly sweep into same-day applications. See
+`email-tracking.md`.
+
+---
+
+## Two structural options worth raising with the candidate
+
+When the Hebrew-free pool runs dry — and it will, within a few weeks of
+intensive searching — these are the only two levers left:
+
+1. **Remote roles for foreign companies.** Removes the Hebrew requirement
+   entirely and opens markets where the candidate's other languages are an
+   asset rather than a footnote.
+2. **Learning Hebrew to working level.** It is the thing closing most doors.
+   Say so plainly, with the rejection data to back it up.
+
+Raise both once the data supports them. Generating more applications into a
+pool that is already exhausted is not a strategy.

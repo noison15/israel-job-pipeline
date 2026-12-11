@@ -40,11 +40,43 @@ tools/
   screen.py               Filtra y puntúa vacantes contra tus reglas duras
   cv_lib.py               Generador de CV de una página, legible por ATS
   ats_check.py            Verifica la capa de texto del CV antes de enviarlo
+  tracker_template.csv    Punto de partida para el tracker de postulaciones
 reference/
   sources.md              Boards israelíes ordenados por lo que de verdad rinde
-  ats-forms.md            Mapa de campos de Comeet, BambooHR, Greenhouse, Lever
+  search-queries.md       Búsquedas y URLs que sacan los roles correctos
   linkedin.md             Scraping de LinkedIn y automatización de Easy Apply
+  ats-forms.md            Mapa de campos: Comeet, BambooHR, Greenhouse, Lever,
+                          Ashby, wpjb, Symplicity, y códigos postales de Israel
+  cv-writing.md           Adaptación, reglas de honestidad, estructura ATS
+  tracker.md              Esquema del tracker y para qué sirve cada columna
+  email-tracking.md       Leer el correo: rechazos, confirmaciones, entrevistas
+  subagents.md            Barridos en paralelo, y dónde fallan
+  salary.md               Sueldos en Israel: investigación y negociación
+  interviews.md           Tareas a casa, preparación, declarar restricciones
 ```
+
+## Qué cubre
+
+Más allá de buscar y generar CVs, la documentación recoge lo aprendido usándolo
+de verdad:
+
+- **Qué boards israelíes rinden**, y cuáles están tras pago, bloqueados o
+  mostrando avisos de hace dos años
+- **Mapa de campos de cada ATS** con el que te vas a topar — Comeet, BambooHR,
+  Greenhouse, Lever, Ashby, el formulario de Secret Tel Aviv, boards
+  universitarios — más las rarezas de React que hacen que rellenar por script
+  falle en silencio
+- **Cómo usar el correo como circuito de retroalimentación**: detectar rechazos,
+  confirmar que una postulación entró de verdad, y leer las invitaciones a
+  entrevista con los detalles que importan
+- **Barridos en paralelo con subagentes**, incluidos los que no funcionan (los
+  boards ATS están bloqueados para las herramientas de fetch de los agentes,
+  comprobado)
+- **Investigación y negociación de sueldo** en el mercado israelí: división
+  base/OTE, la trampa de la comisión propia de FX y fintech, bruto contra neto,
+  y en qué momento del proceso conviene negociar
+- **Tareas a casa y preparación de entrevistas**, incluida la regla de que la
+  tarea la escribe el candidato
 
 ## Arranque rápido
 

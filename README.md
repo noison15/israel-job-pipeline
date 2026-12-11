@@ -39,11 +39,41 @@ tools/
   screen.py               Filter and score postings against your hard rules
   cv_lib.py               One-page ATS-friendly CV builder (ReportLab)
   ats_check.py            Verify a CV's text layer before you send it
+  tracker_template.csv    Starting point for the application tracker
 reference/
   sources.md              Israeli job boards ranked by what actually works
-  ats-forms.md            Field maps for Comeet, BambooHR, Greenhouse, Lever
+  search-queries.md       Queries and URLs that surface the right roles
   linkedin.md             LinkedIn scraping and Easy Apply automation
+  ats-forms.md            Field maps: Comeet, BambooHR, Greenhouse, Lever,
+                          Ashby, wpjb, Symplicity, and Israeli postal codes
+  cv-writing.md           Tailoring, honesty rules, ATS-readable structure
+  tracker.md              Tracker schema and what each column is for
+  email-tracking.md       Reading the inbox for rejections and invitations
+  subagents.md            Parallel sweeps, and where they fail
+  salary.md               Compensation research and negotiation in Israel
+  interviews.md           Take-homes, prep, disclosing constraints
 ```
+
+## What it covers
+
+Beyond search and CV generation, the reference docs encode what was learned
+running this for real:
+
+- **Which Israeli job boards actually pay off**, and which are paywalled,
+  blocked or serving two-year-old listings
+- **Field maps for every ATS** you'll hit — Comeet, BambooHR, Greenhouse, Lever,
+  Ashby, Secret Tel Aviv's form, university boards — plus the React quirks that
+  make scripted form-filling silently fail
+- **How to read the inbox as a feedback loop**: spotting rejections, confirming
+  a submission actually landed, catching interview invitations with details that
+  matter
+- **Running parallel sweeps with subagents**, including the ones that don't work
+  (ATS boards are blocked from agent fetch tools — verified)
+- **Compensation research and negotiation** in the Israeli market: base/OTE
+  splits, the commission trap specific to FX and fintech, gross vs net, and when
+  in the process to negotiate at all
+- **Take-homes and interview prep**, including the rule that the candidate
+  writes their own assignment
 
 ## Quick start
 
