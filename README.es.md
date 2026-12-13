@@ -8,7 +8,7 @@ hablan hebreo con fluidez**.
 Está pensado para correr con un agente de IA (Claude Code o similar) manejando un
 navegador, pero las herramientas en Python funcionan por separado.
 
-**¿Nunca hiciste esto? Empieza por [EMPEZAR-AQUI.md](EMPEZAR-AQUI.md)** — una guía paso a paso que no asume que sepas programar ni que hayas usado una IA antes.
+**¿Nunca hiciste esto? Empieza por [PEGA-ESTO.md](PEGA-ESTO.md)** — un solo prompt que copias a Claude y él se configura entrevistándote. Para el recorrido largo, [EMPEZAR-AQUI.md](EMPEZAR-AQUI.md).
 
 ## Por qué existe
 
@@ -31,7 +31,9 @@ Este repo codifica eso, más la mecánica de efectivamente mandar postulaciones.
 ## Qué contiene
 
 ```
+PEGA-ESTO.md              El prompt que pegas — empieza aquí
 EMPEZAR-AQUI.md           Instalación paso a paso para no técnicos
+guide/                    La guía escrita en PDF, español e inglés
 SKILL.md                  El procedimiento, escrito para un agente de IA
 profile.example.json      Tus datos y reglas de filtro — cópialo y rellénalo
 seen.example.json         Historial de postulaciones, para no duplicar
@@ -54,6 +56,14 @@ reference/
   salary.md               Sueldos en Israel: investigación y negociación
   interviews.md           Tareas a casa, preparación, declarar restricciones
 ```
+
+## La guía escrita
+
+Si prefieres leer antes que ejecutar nada, el repo incluye una guía
+independiente para olim hadashim — el mismo método, escrito para una persona:
+
+- 📄 [**Buscar trabajo en Israel sin hebreo**](guide/Buscar-trabajo-en-Israel-sin-hebreo.pdf) (Español)
+- 📄 [**Finding work in Israel without Hebrew**](guide/Finding-work-in-Israel-without-Hebrew.pdf) (English)
 
 ## Qué cubre
 

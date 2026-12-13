@@ -8,7 +8,7 @@ A job-search and application pipeline for people looking for work in Israel who
 It is built to run with an AI agent (Claude Code or similar) driving a browser,
 but the Python tools work standalone.
 
-**New to this? Start with [GETTING-STARTED.md](GETTING-STARTED.md)** — a step-by-step setup guide that assumes no coding and no prior AI experience.
+**New to this? Start with [PASTE-THIS.md](PASTE-THIS.md)** — one prompt you copy into Claude, and it sets itself up by interviewing you. For the longer walkthrough see [GETTING-STARTED.md](GETTING-STARTED.md).
 
 ## Why this exists
 
@@ -30,7 +30,9 @@ This repo encodes that, plus the mechanics of actually getting applications sent
 ## What's in it
 
 ```
+PASTE-THIS.md             The prompt you paste — start here
 GETTING-STARTED.md        Step-by-step setup for non-technical users
+guide/                    The written guide as a PDF, English and Spanish
 SKILL.md                  The procedure, written for an AI agent
 profile.example.json      Your details and filter rules — copy and fill in
 seen.example.json         Application history, to prevent duplicates
@@ -53,6 +55,14 @@ reference/
   salary.md               Compensation research and negotiation in Israel
   interviews.md           Take-homes, prep, disclosing constraints
 ```
+
+## The written guide
+
+If you'd rather read than run anything, the repo ships a standalone guide for
+olim hadashim — the same method, written for a human:
+
+- 📄 [**Finding work in Israel without Hebrew**](guide/Finding-work-in-Israel-without-Hebrew.pdf) (English)
+- 📄 [**Buscar trabajo en Israel sin hebreo**](guide/Buscar-trabajo-en-Israel-sin-hebreo.pdf) (Español)
 
 ## What it covers
 

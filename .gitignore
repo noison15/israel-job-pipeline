@@ -1,6 +1,7 @@
 profile.json
 seen.json
 out/
-*.pdf
+# PDFs generados del usuario (las guias del repo si van versionadas)
+out/*.pdf
 *.docx
 __pycache__/
