@@ -1,7 +1,5 @@
 # Israel Job Pipeline
 
-🇬🇧 **English** (this page) · 🇪🇸 [Leer en español](README.es.md)
-
 **A job-search method for people looking for work in Israel who don't speak
 fluent Hebrew.** No install, no files to manage. You hand Claude a link and
 talk to it.
@@ -26,7 +24,7 @@ who you are.
 Projects exist on every plan, free included. The browsing and applying need a
 paid one.
 
-*Longer walkthrough: [English](PASTE-THIS.md) · [Español](PEGA-ESTO.md)*
+*Longer walkthrough: [PASTE-THIS.md](PASTE-THIS.md)*
 
 *Prefer not to rely on Claude reading GitHub? Both walkthroughs carry the full
 master prompt — the whole method written out, ready to paste.*
@@ -61,8 +59,7 @@ listings that were never open to you.
 If you'd rather read than run anything, the repo ships a standalone guide for
 olim hadashim — the same method, written for a human:
 
-- 📄 [**Finding work in Israel without Hebrew**](guide/Finding-work-in-Israel-without-Hebrew.pdf) (English)
-- 📄 [**Buscar trabajo en Israel sin hebreo**](guide/Buscar-trabajo-en-Israel-sin-hebreo.pdf) (Español)
+📄 [**Finding work in Israel without Hebrew**](guide/Finding-work-in-Israel-without-Hebrew.pdf)
 
 ## What it covers
 
@@ -90,7 +87,7 @@ running this for real:
 There is nothing to install. The whole setup is the Project above plus one
 pasted line. If you want the method written out instead of trusting the AI to
 read this repo, both walkthroughs carry the full master prompt:
-[English](PASTE-THIS.md) · [Español](PEGA-ESTO.md).
+[PASTE-THIS.md](PASTE-THIS.md).
 
 <details>
 <summary><strong>For developers only</strong> — not the user path</summary>

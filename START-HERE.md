@@ -9,7 +9,7 @@ file is your brief. Read it fully, then start at "Your first move".**
 > in Israel following that method.
 
 That's it. Claude takes it from here.
-([Guía en español](PEGA-ESTO.md) · [English walkthrough](PASTE-THIS.md))
+([The walkthrough they were given](PASTE-THIS.md))
 
 ---
 

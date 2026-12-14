@@ -266,7 +266,7 @@ P('All of this is implemented and free. It filters the Hebrew wall automatically
   'application forms of the systems most common in Israel. Without a browser it still finds '
   'and shortlists the roles and writes the CVs, and you send them yourself.'),
 P('<b>github.com/noison15/israel-job-pipeline</b>'),
-P('It ships with a step-by-step setup guide in English and Spanish, written for someone who has '
+P('It ships with a step-by-step setup guide written for someone who has '
   'never used an AI for this. No coding and nothing to install: you make a Claude Project, '
   'paste in one line, and the AI interviews you. For the applying half you also need a browser '
   'it can drive, which the guide explains.'),

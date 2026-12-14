@@ -1,7 +1,5 @@
 # Paste this. That's the whole setup.
 
-🇬🇧 **English** (this page) · 🇪🇸 [Leer en español](PEGA-ESTO.md)
-
 No folders. No files. No installing anything. You paste one message, Claude
 interviews you about your experience, asks permission to remember it, and from
 then on it knows who you are every time you come back.
@@ -53,7 +51,22 @@ Now open a conversation **inside that Project** and start.
 
 ---
 
-## The prompt
+## The short way
+
+Open a conversation **inside that Project** and paste this:
+
+```
+Read https://github.com/noison15/israel-job-pipeline and help me find a job in
+Israel following that method.
+```
+
+That is usually enough: Claude reads the repo and takes the method from there.
+If you'd rather not depend on it reading GitHub — or you want to see exactly
+what you're asking for — use the full prompt below instead.
+
+---
+
+## The full prompt
 
 Copy everything inside the box and paste it into a new Claude conversation.
 
@@ -174,6 +187,13 @@ I have an interview at [COMPANY] for [ROLE]. Prepare me: the likely hard
 questions based on my gaps, what to ask about compensation, and anything I
 should disclose up front.
 ```
+
+---
+
+## If something breaks
+
+Paste it the error with "this failed, fix it". That is the fastest route and you
+don't need to understand what went wrong.
 
 ---
 
