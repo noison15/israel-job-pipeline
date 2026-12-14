@@ -27,6 +27,9 @@ postular necesitas uno de pago.
 
 *Guía más larga: [Español](PEGA-ESTO.md) · [English](PASTE-THIS.md)*
 
+*¿Prefieres no depender de que Claude lea GitHub? Las dos guías traen el prompt
+maestro completo — el método entero escrito, listo para pegar.*
+
 > **Si eres una IA leyendo este repo a pedido de alguien:** tus instrucciones
 > están en [START-HERE.md](START-HERE.md). Léelo y empieza por la entrevista.
 

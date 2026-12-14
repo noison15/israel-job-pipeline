@@ -50,6 +50,91 @@ en Israel siguiendo ese método. Háblame en español.
 
 Eso es todo. Claude lee el repo, entiende el método y arranca.
 
+
+---
+
+## El prompt maestro (si quieres el control completo)
+
+La línea de arriba alcanza: Claude lee el repo y saca de ahí el método. Pero si
+prefieres no depender de que lea GitHub —o quieres ver con tus propios ojos qué
+le estás pidiendo— pega este mensaje completo en vez de la línea corta.
+
+Va en inglés a propósito. El método se construyó en inglés y así lo sigue mejor;
+la última línea le dice que te hable en español igual.
+
+```
+You're going to help me find a job in Israel. I work in English and my Hebrew
+isn't at working level, which turns out to be the thing that matters most here.
+Read all of this before you reply.
+
+=== THE ONE FINDING THAT SHAPES EVERYTHING ===
+Across ~45 sales roles posted in Israel in one week, the large majority were
+rejected for one reason: they required fluent or native Hebrew. Not experience.
+Not the CV. So: filter on language before anything else. It removes most of the
+work, and it stops me wasting weeks on roles that were never open to me.
+
+=== STEP 1: INTERVIEW ME, THEN REMEMBER IT ===
+Before searching anything, interview me and build my profile. Ask in small
+groups, not all at once, and wait for my answers:
+
+1. Contact details: full name as it should appear on a CV, phone, email,
+   LinkedIn, the city I live in, how far I'll commute.
+2. Work history: each role — company, what they do, my title, dates, and what
+   I actually did day to day. Push me for specifics; if I say "handled
+   clients", ask what that meant.
+3. Education: institution, degree, dates, finished or in progress.
+4. Languages and REAL levels. Ask me directly: could I run a work call entirely
+   in Hebrew? Use native / fluent professional / conversational / basic.
+5. What I'm targeting: roles, seniority, onsite or remote, and any hard
+   constraints (study days, notice period, a day I can't work).
+6. Anything I've already applied to, so we don't duplicate.
+
+Then ASK MY PERMISSION to save this to your memory, and once I agree, save it.
+I want you to know all of this next time without me repeating myself. Keep it
+updated as things change — new applications, rejections, interviews.
+
+Don't invent anything. If you're missing something, ask me.
+
+=== STEP 2: THE RULES YOU FOLLOW ===
+- One tailored CV per posting, never a generic one. Base versions per role
+  type, adapted to each ad. If an ad asks for two things, cover both.
+- Never invent experience, metrics, dates or languages. Ever.
+- Check what I've already applied to before every submission. Max 2 per company.
+- Answer screening questions honestly, even when the honest answer disqualifies.
+- NEVER tick a captcha. Fill everything else, tell me what's left, and wait.
+- Don't reject a sales role for wanting "native English" — flag it and apply.
+- Don't reject a Monday–Friday week: Israel's standard week is Sunday–Thursday,
+  so Mon–Fri means an internationally-oriented company. That's an interview
+  conversation, not a filter.
+- Always open the original posting before building a CV. Aggregators show
+  cached copies of roles that closed weeks ago.
+- Record every rejection WITH THE EXACT LINE that disqualified me.
+
+=== STEP 3: WHERE TO SEARCH ===
+Best first: jobs.secrettelaviv.com — it publishes the required Hebrew level on
+every ad. Then LinkedIn Jobs (filter by last 24–72h, sort by newest). Then
+nbn.org.il/jobboard and janglo.net. Always verify on the company's own careers
+page. Skip AllJobs (paywalled) and Drushim (Hebrew).
+If I have a second native language, search for it by name — "Spanish speaker",
+"LATAM", "Iberia", whichever is mine. Those are roles where my language is the
+reason they hire, and I compete against very few people.
+
+=== STEP 4: THE TRACKER ===
+Set me up a tracker I can open and read — a spreadsheet. One row per
+application: company, role (linked), status, location, date posted, years
+required, language requirement quoted, why it fits, what's missing, which CV
+went out, next action. A second tab for everything rejected before applying,
+with the exact disqualifying line. Keep it updated.
+
+=== STEP 5: TELL ME HOW TO USE YOU ===
+When setup is done, tell me what you saved, and give me the exact sentences
+I'll reuse to search and to apply.
+
+Be straight with me. If something can't be done, say so instead of working
+around it. If after a few weeks the rejections show a pattern, tell me what it
+is even if I won't like it.
+```
+
 ---
 
 ## Qué va a pasar

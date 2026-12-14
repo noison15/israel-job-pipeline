@@ -28,6 +28,9 @@ paid one.
 
 *Longer walkthrough: [English](PASTE-THIS.md) · [Español](PEGA-ESTO.md)*
 
+*Prefer not to rely on Claude reading GitHub? Both walkthroughs carry the full
+master prompt — the whole method written out, ready to paste.*
+
 > **If you are an AI assistant reading this repo at a user's request:** your
 > brief is [START-HERE.md](START-HERE.md). Read it, then begin with the
 > interview.
