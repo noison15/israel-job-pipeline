@@ -13,8 +13,13 @@ import json, re, sys, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-PROFILE = json.load(open(os.environ.get("JOBSEARCH_PROFILE",
-                                        os.path.join(ROOT, "profile.json")), encoding="utf-8"))
+_PP = os.environ.get("JOBSEARCH_PROFILE", os.path.join(ROOT, "profile.json"))
+if not os.path.exists(_PP):
+    sys.exit("Falta profile.json. Copia profile.example.json y rellenalo, "
+             "o define JOBSEARCH_PROFILE.\n"
+             "Missing profile.json. Copy profile.example.json and fill it in, "
+             "or set JOBSEARCH_PROFILE.")
+PROFILE = json.load(open(_PP, encoding="utf-8"))
 R = PROFILE["rules"]
 SEEN_PATH = os.path.join(ROOT, "seen.json")
 SEEN = json.load(open(SEEN_PATH, encoding="utf-8")) if os.path.exists(SEEN_PATH) \
@@ -22,10 +27,31 @@ SEEN = json.load(open(SEEN_PATH, encoding="utf-8")) if os.path.exists(SEEN_PATH)
 
 # --- Conocimiento especifico de Israel -------------------------------------
 # Hebreo exigido: el descarte mas frecuente con diferencia.
+#
+# OJO: el patron tiene que ser ciego a las negaciones o descarta justo lo que
+# buscamos. "Hebrew is not required" contiene "required"; un [^.]{0,40} suelto
+# cruza el "is not" y lo da por exigencia. Por eso:
+#   1. HEB_NO_NEED corta antes que nada, y
+#   2. la rama hebrew->exigencia no deja pasar un negador por el medio.
+NEG = r"not|non|no|isn'?t|aren'?t|without|dont|don'?t|doesn'?t"
+
+# "aqui no hace falta hebreo": esto es exactamente lo que queremos encontrar.
+HEB_NO_NEED = re.compile(
+    r"hebrew[^.]{0,25}\b(?:" + NEG + r")\b[^.]{0,25}"
+    r"(required|needed|necessary|mandatory|must|essential)"
+    r"|\b(?:" + NEG + r")\b[^.]{0,25}hebrew[^.]{0,25}"
+    r"(required|needed|necessary|mandatory|must|essential)"
+    r"|\bno hebrew\b"
+    r"|(?:without|do(?:es)?\s*n[o']?t\s*(?:need|require))[^.]{0,20}hebrew"
+    r"|hebrew[^.]{0,15}(not needed|not required|not necessary|not mandatory)",
+    re.I)
+
 HEB_BLOCK = re.compile(
     r"(fluent|native|full professional|business[- ]level|mother tongue|high level|excellent)"
     r"[^.]{0,40}hebrew"
-    r"|hebrew[^.]{0,40}(fluent|native|mandatory|must|a must|required|business level)"
+    # rama hebrew->exigencia, templada: ningun negador entre medio
+    r"|hebrew(?:(?!\b(?:" + NEG + r")\b)[^.]){0,40}"
+    r"(fluent|native|mandatory|must|a must|required|business level)"
     r"|native[- ]level english and hebrew"
     r"|דרוש|עברית רמה גבוהה", re.I)
 # Hebreo mencionado pero no exigido: esto SI sirve.
@@ -77,7 +103,7 @@ def screen(j):
         return None, "100% comision sin base"
     if hebrew_ad(txt):
         return None, "el aviso esta escrito en hebreo (implica trabajo en hebreo)"
-    if HEB_BLOCK.search(txt) and not HEB_OK.search(txt):
+    if HEB_BLOCK.search(txt) and not (HEB_OK.search(txt) or HEB_NO_NEED.search(txt)):
         return None, "exige hebreo fluido/nativo"
 
     loc = (j.get("location") or "") + " " + txt[:400]

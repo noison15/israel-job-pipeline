@@ -40,6 +40,11 @@ maestro completo — el método entero escrito, listo para pegar.*
 Si buscas trabajo en Israel en inglés, conoces la sensación: decenas de avisos
 prometedores y casi todos terminan en la misma línea.
 
+> Es la experiencia de una persona — ~45 vacantes, un sector, una semana, una
+> ciudad. La dirección se sostiene; la proporción exacta no es un estudio de
+> mercado. Contrástala con tus propios números: para eso está el análisis de
+> rechazos.
+
 Un barrido de ~45 vacantes de ventas publicadas en Israel durante una semana se
 descompuso así:
 
@@ -84,28 +89,31 @@ de verdad:
 
 ## Arranque rápido
 
-**La vía fácil** (sin terminal): descarga el zip, descomprímelo, conecta la
-carpeta a la app de escritorio de Claude y pega el mensaje que está en
-[PEGA-ESTO.md](PEGA-ESTO.md). La IA te entrevista y se configura sola. No
-hay nada que editar a mano.
+No hay nada que instalar. Toda la configuración es el Proyecto de arriba más
+una línea pegada. Si prefieres el método escrito en vez de confiar en que la IA
+lea este repo, las dos guías traen el prompt maestro completo:
+[Español](PEGA-ESTO.md) · [English](PASTE-THIS.md).
 
-**Si trabajas con terminal:**
+<details>
+<summary><strong>Solo para desarrolladores</strong> — no es la vía del usuario</summary>
+
+`tools/` trae un generador de CV, un filtro por reglas y un verificador de
+legibilidad ATS. **La mayoría no va a poder correrlos**: el sandbox de Python
+de Claude está separado de tus propios archivos, así que para alguien que usa
+un proyecto de claude.ai los scripts no tienen dónde ejecutarse. El método no
+depende de ellos — un agente aplica los mismos filtros leyendo las reglas.
 
 ```bash
 git clone https://github.com/noison15/israel-job-pipeline && cd israel-job-pipeline
 pip install reportlab pypdf          # pdftotext viene en poppler-utils
-cp profile.example.json profile.json # o deja que la IA te entreviste y lo rellene
+cp profile.example.json profile.json
 cp seen.example.json seen.json
-```
-
-Apunta tu agente a `SKILL.md` y dale un board para barrer.
-
-Por separado, las dos piezas útiles son:
-
-```bash
+python3 tools/test_screen.py            # los tests del filtro
 python3 tools/screen.py jobs.json       # filtra un lote de vacantes extraídas
 python3 tools/ats_check.py ruta/CV.pdf  # verifica un CV antes de mandarlo
 ```
+
+</details>
 
 ## Las reglas que impone
 

@@ -151,7 +151,7 @@ A role frequently appears on a job board, the company's ATS, and an aggregator.
 Before applying, check:
 
 1. The ATS position UID (Comeet, Greenhouse, Lever all expose one in the URL)
-2. Company plus role title against `seen.json`
+2. Company plus role title against the tracker (or `seen.json` if you have one)
 3. The job description's opening lines — identical text means identical role
 
 This matters because the cap is **2 applications per company**, and burning both

@@ -6,8 +6,20 @@ No folders. No files. No installing anything. You paste one message, Claude
 interviews you about your experience, asks permission to remember it, and from
 then on it knows who you are every time you come back.
 
-**What you need:** a paid Claude account (the free tier can't drive a browser),
-and a LinkedIn account you're logged into.
+**What you need:**
+
+- **A paid Claude account.** The free tier can't drive a browser.
+- **A browser Claude can actually use.** This is the one people miss, and
+  without it Claude can find roles but cannot open a form or submit anything.
+  Either install the **Claude in Chrome** extension (Chrome only) and let it
+  reach linkedin.com and the career sites, or use the **built-in browser** in
+  the Claude desktop app — note that one has its own sign-ins, so you log into
+  LinkedIn inside it, once.
+- **A LinkedIn account**, logged in wherever Claude will be browsing.
+
+If you skip the browser, say so up front and Claude will shortlist roles and
+write the CVs while you paste the applications yourself. That still works — it
+is just slower.
 
 ---
 
@@ -29,7 +41,10 @@ Interview me, keep my profile in memory, and help me find work in Israel.
 Talk to me in English.
 ```
 
-5. Make sure **Memory** is on for the Project (on the Project's page).
+5. On the Project's page, find **Memory**. Leave **"Use account memory"**
+   as it is unless you want this Project sealed off from your other chats —
+   turning it *off* is what isolates it. There is no "memory: on" switch to
+   hunt for; Projects keep their own memory either way.
 
 Projects work on every plan, free included (free accounts get five). The
 browsing and applying still need a paid plan.
@@ -174,4 +189,5 @@ should disclose up front.
 
 The prompt above is self-contained and works on its own. If you want Claude to
 also have the CV generator, the code-based filter and the ATS field maps,
-install this repo as a skill — see the [README](README.md). It's optional.
+clone the repo and point your agent at `SKILL.md` — the developer block in the
+[README](README.md) shows how. It's optional, and most users should skip it.

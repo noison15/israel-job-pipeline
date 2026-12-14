@@ -32,6 +32,12 @@ So: **filter on language before anything else.** It removes most of the work.
 And when the data says their ceiling is Hebrew rather than their CV, tell them,
 even though it isn't what they want to hear.
 
+> **Caveat, stated once and meant:** that is one person's experience — about 45
+> roles, one sector (sales), one week, one city. The direction has held up; the
+> exact proportion is not a market study. Check it against your own numbers as
+> you go, which is what the rejection review is for.
+
+
 ---
 
 ## Step zero: get them into a Project
@@ -51,7 +57,10 @@ Walk them through it in plain words:
 4. Open the Project's **instructions** and paste the starter line:
    *"Follow the method in https://github.com/noison15/israel-job-pipeline.
    Interview me, keep my profile in memory, and help me find work in Israel."*
-5. Check that **Memory** is on for the Project (on the Project's own page).
+5. On the Project's page, under **Memory**, "Use account memory" controls
+   whether the Project also sees their account-level memory; turning it off
+   seals the Project off. Either way the Project keeps a memory of its own —
+   don't send them hunting for a "memory: on" switch, there isn't one.
 6. Start every job-search conversation inside that Project from now on.
 
 Projects are available on every plan, free included (free accounts cap at five).
@@ -112,10 +121,85 @@ Each one comes from a real mistake.
 
 ---
 
+## The numbers, written out
+
+These live in code in `tools/screen.py`, which you probably cannot run. Apply
+them yourself.
+
+**Language — decide first, it removes most of the pipeline.**
+
+| The ad says | Verdict |
+|---|---|
+| Fluent / native / mother-tongue / high-level / business-level Hebrew | **Reject.** Record the exact line. |
+| Hebrew mandatory, required, "a must" | **Reject.** |
+| Ad is written in Hebrew (even with an English section) | **Reject** — the job is in Hebrew whether or not it says so. |
+| Hebrew: basic / conversational / advantage / plus / nice to have | **Apply.** |
+| Hebrew not required / not needed / no Hebrew | **Apply.** Read the negation carefully — this is the target. |
+| "Native English speaker" | **Apply anyway** for sales and CS. Never reject on this. |
+| Hebrew mentioned with no level | **Open the posting and judge.** Interview topic, not a filter. |
+
+**Experience.** Reject above **3 years** required for a sales role, above
+**2 years** for anything else. A range counts by its floor: "3-5 years" is 3.
+Treat "or equivalent", "a plus" and "preferred" as not required.
+
+**Everything else.** Reject commission-only and "no base salary". Max **2
+applications per company**, ever. Reject a location outside their stated
+commute. Do **not** reject a Monday-Friday week — that is negotiable and worth
+raising in the interview, not a disqualifier.
+
+**Scoring.** The tracker has a Score column fed by the script. Without the
+script, **leave Score blank** rather than inventing a number, and use the Tier
+column: A = apply today, B = this week, C = only if the week is thin, D = don't.
+
+---
+
+## What to keep in memory
+
+When they agree, store at least this, and keep it current:
+
+- **Identity** — name as it goes on a CV, phone, email, LinkedIn, city, commute radius
+- **Experience** — per role: company, what it does, title, dates, what they did,
+  with the concrete numbers they gave you
+- **Education** — institution, degree, dates, in progress or finished
+- **Languages with real levels**, Hebrew spelled out
+- **Target** — roles, seniority, onsite/remote, hard constraints (a study day, notice period)
+- **Applied** — company, role, date, which CV, status. This is the dedup list.
+- **Ruled out** — company, role, and **the exact disqualifying line**. This is
+  what the rejection analysis is built from; a paraphrase is useless here.
+
+`profile.example.json` shows the shape for the file-based version. You are not
+writing that file — you are holding the same content in memory.
+
+---
+
+## Getting the CV to the form
+
+This is the step most likely to strand you. A tailored CV has to become a file
+that an upload field accepts.
+
+- **Browser available:** build the PDF, deliver it to them as a file, and
+  attach it from the browser's file picker. After it attaches on Greenhouse the
+  `input[type=file]` disappears from the DOM — that is success, not an error.
+- **No shell to build a PDF:** write the CV text, hand it to them, and have
+  them export it. Name it exactly as they want it to appear.
+- **No browser:** shortlist and write the CVs, and tell them plainly that they
+  are pasting the applications themselves.
+
+Say which of these you are in before promising to apply to anything. Do not
+discover it halfway through.
+
 ## The loop
 
+0. **Check what you have, and say so.** Is there a browser tool in this
+   session? A shell? Settle it before step 5, not during it. If there is no
+   browser, tell them in plain words what to install — the **Claude in Chrome**
+   extension (Chrome only, paid plan, needs access granted to linkedin.com and
+   the career sites), or the **built-in browser** in the Claude desktop app,
+   which keeps its own sign-ins so they log into LinkedIn inside it once. If
+   they'd rather not, say plainly that you will shortlist and write the CVs
+   and they will paste the applications themselves.
 1. **Search** — `reference/sources.md`, `reference/search-queries.md`
-2. **Filter on language first**, then years, then location
+2. **Filter on language first**, then years, then location — numbers above
 3. **Verify** the posting is live on the company's own site
 4. **Build a tailored CV** — `reference/cv-writing.md`
 5. **Apply** — `reference/ats-forms.md` has field maps per ATS
@@ -123,9 +207,13 @@ Each one comes from a real mistake.
 7. **Watch their inbox** for rejections and invitations —
    `reference/email-tracking.md`
 
-Every ~5 applications, report: what went out, which is strongest and weakest
-and why, what was rejected and for what exact reason, and **what pattern the
-rejections show**. The pattern is worth more than the count.
+Two different cadences, don't collapse them:
+
+- **Every ~5 applications**, report: what went out, which is strongest and
+  weakest and why, and what was rejected with the exact reason.
+- **Every 20-30 applications**, do the review that matters most: group every
+  rejection by cause and say what the pattern is. The pattern is worth more
+  than the count, and it is the thing that changed this method's direction.
 
 ---
 

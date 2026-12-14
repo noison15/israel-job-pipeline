@@ -1,8 +1,13 @@
 # Automatizar LinkedIn Jobs
 
-Requiere el navegador con la sesión de la persona ya iniciada. LinkedIn exige
-**eventos de ratón reales**: los `.click()` y `dispatchEvent` sintéticos no abren
-menús ni desplegables. Comprobado.
+Requiere el navegador con la sesión de la persona ya iniciada.
+
+**Menús y desplegables exigen eventos de ratón reales.** Los `.click()` y
+`dispatchEvent` sintéticos no los abren — comprobado intentando borrar CVs
+guardados desde el menú de tres puntos. Para *navegar* (abrir una tarjeta de
+vacante) el `.click()` sintético sí suele funcionar, y `tools/extract_linkedin.js`
+lo usa con un `try` por si falla. Si necesitas abrir un menú, usa el `computer`
+con coordenadas, no JavaScript.
 
 ## Extraer resultados
 

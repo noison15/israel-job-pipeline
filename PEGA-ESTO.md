@@ -6,8 +6,19 @@ Sin carpetas. Sin archivos. Sin instalar nada. Le pasas un link a Claude, él te
 entrevista sobre tu experiencia, te pide permiso para recordarla, y de ahí en
 adelante ya sabe quién eres cada vez que vuelves.
 
-**Lo que necesitas:** una cuenta de Claude de pago (la gratuita no aguanta el
-navegador) y tu sesión de LinkedIn iniciada.
+**Lo que necesitas:**
+
+- **Una cuenta de Claude de pago.** La gratuita no puede manejar un navegador.
+- **Un navegador que Claude pueda usar.** Esto es lo que a todo el mundo se le
+  pasa, y sin eso Claude encuentra vacantes pero no puede abrir un formulario
+  ni enviar nada. O instalas la extensión **Claude in Chrome** (solo Chrome) y
+  le das acceso a linkedin.com y a los sitios de empleo, o usas el **navegador
+  integrado** de la app de escritorio — ojo que ese tiene sus propias sesiones,
+  así que entras a LinkedIn ahí dentro, una vez.
+- **Una cuenta de LinkedIn**, con sesión iniciada donde Claude vaya a navegar.
+
+Si te saltas el navegador, dilo de entrada y Claude te arma la lista corta y
+los CVs mientras tú pegas las postulaciones. Igual sirve, solo que más lento.
 
 ---
 
@@ -29,8 +40,10 @@ Entrevístame, guarda mi perfil en tu memoria y ayúdame a buscar trabajo en
 Israel. Háblame en español.
 ```
 
-5. Revisa que la **memoria** del proyecto esté activada (en la página del
-   proyecto).
+5. En la página del proyecto, busca **Memory**. Deja **"Use account memory"**
+   como está, salvo que quieras este proyecto aislado del resto de tus chats:
+   apagarlo es lo que lo aísla. No hay un interruptor de "memoria: sí" que
+   buscar; los proyectos tienen su propia memoria igual.
 
 Los proyectos funcionan en todos los planes, incluso el gratis (el gratis
 permite cinco). Para navegar y postular sí necesitas plan de pago.
@@ -215,5 +228,6 @@ necesitas entender qué pasó.
 
 El método funciona solo con el link. Si además quieres que Claude tenga el
 generador de CVs, el filtro en código y los mapas de formularios ATS, puedes
-instalar el repo como skill — está explicado en el [README](README.es.md). Es
+clonar el repo y apuntar tu agente a `SKILL.md` — el bloque para
+desarrolladores del [README](README.es.md) lo explica. Es
 opcional.

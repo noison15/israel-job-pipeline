@@ -52,6 +52,10 @@ Experience was almost never the blocker. **Hebrew was.** Knowing that changes
 how you search: you filter on language first, and you stop burning hours on
 listings that were never open to you.
 
+> One person's experience — ~45 roles, one sector, one week, one city. The
+> direction has held up; the exact proportion is not a market study. Check it
+> against your own numbers, which is what the rejection review is for.
+
 ## The written guide
 
 If you'd rather read than run anything, the repo ships a standalone guide for
@@ -83,28 +87,31 @@ running this for real:
 
 ## Quick start
 
-**The easy way** (no terminal): download the zip, unzip it, connect the folder to
-the Claude desktop app, and paste in the prompt from
-[PASTE-THIS.md](PASTE-THIS.md). The AI interviews you and sets itself
-up. Nothing to configure by hand.
+There is nothing to install. The whole setup is the Project above plus one
+pasted line. If you want the method written out instead of trusting the AI to
+read this repo, both walkthroughs carry the full master prompt:
+[English](PASTE-THIS.md) · [Español](PEGA-ESTO.md).
 
-**If you work in a terminal:**
+<details>
+<summary><strong>For developers only</strong> — not the user path</summary>
+
+`tools/` holds a CV generator, a rule-based filter and an ATS-readability
+check. **Most users cannot run these**: Claude's Python sandbox is separate
+from your own files, so for a claude.ai Project user the scripts have nowhere
+to run. The method does not depend on them — an agent applies the same filters
+by reading the rules.
 
 ```bash
 git clone https://github.com/noison15/israel-job-pipeline && cd israel-job-pipeline
 pip install reportlab pypdf          # pdftotext comes from poppler-utils
-cp profile.example.json profile.json # or let the AI interview you and fill it
+cp profile.example.json profile.json
 cp seen.example.json seen.json
-```
-
-Point your agent at `SKILL.md` and give it a job board to sweep.
-
-Standalone, the two useful pieces are:
-
-```bash
+python3 tools/test_screen.py            # the filter's own tests
 python3 tools/screen.py jobs.json       # filter a batch of scraped postings
 python3 tools/ats_check.py path/CV.pdf  # verify a CV before sending it
 ```
+
+</details>
 
 ## The rules it enforces
 

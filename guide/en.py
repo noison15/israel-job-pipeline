@@ -102,8 +102,8 @@ box('Copy this whole thing',
     ['<font face="Courier">I want you to help me find a job in Israel and handle the technical '
      'side yourself. I don\'t code and this is my first time using an AI for this, so go step '
      'by step and ask me whenever you need something.</font>','',
-     '<font face="Courier">I\'ve connected a folder called israel-job-pipeline. Read SKILL.md '
-     'in it and follow its procedure.</font>','',
+     '<font face="Courier">Read https://github.com/noison15/israel-job-pipeline and '
+     'follow the method in it, starting with START-HERE.md.</font>','',
      '<font face="Courier">Then: check what\'s missing for this to work (connectors, '
      'permissions, dependencies) and tell me in plain language what I need to turn on and '
      'where, one step at a time. Interview me to build my profile: contact details, education, '
@@ -262,12 +262,14 @@ P('Choosing between them is yours. But choose with the rejection count in front 
 
 P('The tool','h1'), RULEF(),
 P('All of this is implemented and free. It filters the Hebrew wall automatically, generates a CV '
-  'tailored to each posting and verifies an automated system can read it, and fills in the '
-  'application forms of the systems most common in Israel.'),
+  'tailored to each posting, and -- once it has a browser it can drive -- fills in the '
+  'application forms of the systems most common in Israel. Without a browser it still finds '
+  'and shortlists the roles and writes the CVs, and you send them yourself.'),
 P('<b>github.com/noison15/israel-job-pipeline</b>'),
 P('It ships with a step-by-step setup guide in English and Spanish, written for someone who has '
-  'never used an AI for this. No coding: you unzip a folder, connect it, and paste a ready-made '
-  'prompt.'),
+  'never used an AI for this. No coding and nothing to install: you make a Claude Project, '
+  'paste in one line, and the AI interviews you. For the applying half you also need a browser '
+  'it can drive, which the guide explains.'),
 box('What the tool does not do',
     ['It won\'t get you a job: it removes the mechanical work of searching and applying.',
      'It won\'t lie for you: if you don\'t have the years they want, the CV won\'t invent them.',

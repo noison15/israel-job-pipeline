@@ -106,8 +106,8 @@ box('Copia esto completo',
     ['<font face="Courier">I want you to help me find a job in Israel and handle the technical '
      'side yourself. I don\'t code and this is my first time using an AI for this, so go step '
      'by step and ask me whenever you need something.</font>','',
-     '<font face="Courier">I\'ve connected a folder called israel-job-pipeline. Read SKILL.md '
-     'in it and follow its procedure.</font>','',
+     '<font face="Courier">Read https://github.com/noison15/israel-job-pipeline and '
+     'follow the method in it, starting with START-HERE.md.</font>','',
      '<font face="Courier">Then: check what\'s missing for this to work (connectors, '
      'permissions, dependencies) and tell me in plain language what I need to turn on and '
      'where, one step at a time. Interview me to build my profile: contact details, education, '
@@ -268,12 +268,14 @@ P('Decidir entre las dos es tuyo. Pero decídelo con el conteo de rechazos delan
 
 P('La herramienta','h1'), RULEF(),
 P('Todo esto está implementado y es gratis. Filtra el muro del hebreo automáticamente, genera '
-  'un CV adaptado a cada aviso y verifica que un sistema automático pueda leerlo, y completa '
-  'los formularios de los sistemas de postulación más comunes en Israel.'),
+  'un CV adaptado a cada aviso y, en cuanto tiene un navegador que pueda manejar, completa '
+  'los formularios de los sistemas de postulación más comunes en Israel. Sin navegador igual '
+  'busca, filtra y te escribe los CV, y tú los mandas.'),
 P('<b>github.com/noison15/israel-job-pipeline</b>'),
 P('Trae una guía de instalación paso a paso en español e inglés, pensada para quien nunca ha '
-  'usado una IA para esto. No hay que programar: descomprimes una carpeta, la conectas, y '
-  'pegas un texto que viene listo.'),
+  'usado una IA para esto. No hay que programar ni instalar nada: armas un proyecto en Claude, '
+  'pegas una línea, y la IA te entrevista. Para la parte de postular necesitas además un '
+  'navegador que pueda manejar, y la guía te explica cuál.'),
 box('Lo que la herramienta no hace',
     ['No te consigue trabajo: te quita el trabajo mecánico de buscar y postular.',
      'No miente por ti: si no tienes los años que piden, el CV no se los inventa.',

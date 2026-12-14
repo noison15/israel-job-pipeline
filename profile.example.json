@@ -1,5 +1,6 @@
 {
-  "_comment": "Copia este archivo a profile.json y rellénalo. Nada del pipeline funciona hasta que esté completo.",
+  "_comment": "ES: copia este archivo a profile.json y rellenalo. Solo hace falta si vas a correr los scripts de tools/ en tu propia maquina; el metodo funciona sin el. | EN: copy to profile.json and fill in. Only needed if you run the tools/ scripts yourself; the method works without it.",
+  "_memory_note": "ES: si tu agente guarda tu perfil en memoria en vez de en un archivo, estas son las mismas secciones que tiene que guardar. | EN: if your agent keeps your profile in memory instead of a file, these are the same sections it should store.",
 
   "identity": {
     "full_name": "NOMBRE APELLIDO",
@@ -7,8 +8,29 @@
     "phone": "+000 00-000-0000",
     "linkedin": "linkedin.com/in/tu-perfil",
     "city": "Ciudad, País",
+    "commute_radius": "45 min en transporte público",
     "cv_filename": "Nombre_Apellido_CV.pdf"
   },
+
+  "languages": {
+    "_comment": "ES: el nivel REAL, no el que te gustaría. Pregunta clave: ¿podrías llevar una llamada de trabajo entera en ese idioma? | EN: the REAL level. Test: could you run a whole work call in it?",
+    "english": "native",
+    "hebrew": "conversational",
+    "spanish": "native"
+  },
+
+  "experience": [
+    {
+      "company": "Empresa",
+      "what_it_does": "Una línea: a qué se dedica y a quién le vende.",
+      "title": "Puesto",
+      "dates": "2024 – 2026",
+      "did": [
+        "Lo que hacías de verdad, concreto.",
+        "Números reales si los tienes. Si no los tienes, no los inventes."
+      ]
+    }
+  ],
 
   "education": [
     ["Universidad — Título (en curso)", "Ciudad | 2026 – Presente", 0.68,
@@ -17,12 +39,19 @@
      "Una línea de enfoque o distinción."]
   ],
 
+  "target": {
+    "roles": ["SDR", "BDR", "Account Manager", "Customer Success"],
+    "seniority": "junior a mid",
+    "onsite_or_remote": "cualquiera dentro del radio, o remoto",
+    "hard_constraints": [
+      "No puedo trabajar los viernes (universidad)."
+    ]
+  },
+
   "rules": {
-    "_comment": "Estos son los filtros duros. Ajústalos a tu situación.",
+    "_comment": "ES: filtros duros. El hebreo lo decide tools/screen.py, que tiene sus propios tests (tools/test_screen.py) — no lo pongas aquí como regex. | EN: hard filters. Hebrew is decided by tools/screen.py, which has its own tests; don't duplicate it here as a regex.",
     "location_regex": "israel|tel aviv|ramat gan|herzliya|petah|raanana|bnei brak|haifa|jerusalem",
     "allow_remote": true,
-    "blocking_language_regex": "(fluent|native|full professional|business[- ]level|mother tongue)[^.]{0,40}hebrew|hebrew[^.]{0,40}(fluent|native|mandatory|must|business level)",
-    "acceptable_language_regex": "hebrew[^.]{0,30}(basic|advantage|plus|nice to have)",
     "max_years_sales_role": 3,
     "max_years_other_role": 2,
     "reject_commission_only": true,
@@ -31,8 +60,8 @@
     "bonus_points": 30,
     "near_home_regex": "ramat gan|givatayim|tel aviv",
     "do_not_reject_for": [
-      "native English en roles de ventas: anótalo pero postula igual",
-      "jornada lunes a viernes: se negocia en la entrevista, no es motivo de descarte"
+      "ES: native English en roles de ventas: anótalo pero postula igual. | EN: 'native English' on sales roles: note it, apply anyway.",
+      "ES: jornada lunes a viernes: se negocia en la entrevista, no es motivo de descarte. | EN: a Monday-Friday week: negotiable in the interview, not a disqualifier."
     ]
   }
 }

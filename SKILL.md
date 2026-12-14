@@ -14,9 +14,14 @@ majority were disqualified by a fluent-or-native Hebrew requirement**, not by
 years of experience. For a candidate without working Hebrew, Hebrew is the real
 ceiling — not their CV.
 
+That is one sample: one person, one sector, one week, one city. The direction
+has held; the proportion is not a market study. Say so if asked, and verify it
+against the candidate's own rejections as they accumulate.
+
 Two consequences:
 
-1. **Filter on language before anything else.** It saves roughly 80% of the work.
+1. **Filter on language before anything else.** In the one sample behind this
+   repo it removed most of the pipeline.
 2. **Tell the candidate the truth.** The pool of English-only, Hebrew-free roles
    in Israel is small and runs dry within a few weeks of intensive searching.
    When it does, say so and raise the structural levers — remote roles for
@@ -56,7 +61,8 @@ as a conversation, not as instructions for them to carry out.
 Before anything else, have them create a Claude Project and work inside it:
 claude.ai/projects → "+ New Project" → paste the method's starter line into the
 Project's **instructions** (the description is not visible to Claude) → check
-that Memory is on for the Project. A Project keeps a memory space and a
+the Memory section ("Use account memory" decides whether the Project also
+sees account-level memory; off seals it). A Project keeps a memory space and a
 knowledge base of its own, which is what lets the profile, the tracker and the
 rejection history survive between conversations. Without it the method resets
 every session. Projects exist on every plan; free accounts are capped at five.
@@ -117,7 +123,8 @@ These come from real mistakes. Keep them even when they feel rigid.
 - **Never invent experience, metrics, or personal data.** If something is missing
   (postal code, salary expectation, exact years), **ask or look it up in the
   official source**. Never estimate it into a form.
-- **Check `seen.json` and the tracker BEFORE every submission.** Applying twice
+- **Check the tracker — and `seen.json` if you have one — BEFORE every
+  submission.** Applying twice
   to the same company has happened, and it is visible from the employer's side.
 - **Maximum 2 applications per company.**
 - **Answer screening questions honestly**, even when the honest answer disqualifies.
@@ -143,10 +150,14 @@ and freshness. Parallelise with subagents where it helps —
 `tools/extract_linkedin.js` pulls JSON. Keep **only** the deciding sentences:
 years, languages, commission structure. See `reference/linkedin.md`.
 
-### 3. Filter in code
+### 3. Filter — in code if you can, by the rules if you can't
+With a shell where the files are:
 ```bash
 python3 tools/screen.py jobs.json
 ```
+Without one (the normal case for a claude.ai Project, because Claude's Python
+sandbox is separate from the user's files): apply the same rules by reading.
+`START-HERE.md` states every threshold in prose.
 Applies Hebrew (including ads written in Hebrew, detected by character density),
 location, a years cap (higher for sales), commission-only rejection, and
 cross-checks `seen.json`. Returns scored passes plus rejections with the exact
@@ -171,7 +182,7 @@ python3 tools/ats_check.py out/company/CV.pdf
 `reference/ats-forms.md` has the pattern for each ATS.
 
 ### 8. Record
-Update `seen.json` and the tracker. Record rejections **with the exact
+Update the tracker, and `seen.json` if it exists. Record rejections **with the exact
 disqualifying line** — that's what stops the same role being researched twice,
 and what produces the strategic picture later.
 

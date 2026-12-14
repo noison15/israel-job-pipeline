@@ -71,7 +71,10 @@ The CV is parsed before a human sees it:
 - No graphics carrying information
 
 `tools/ats_check.py` verifies the text layer, the contact details, single-page
-length and stray HTML entities. **Run it before every send.** A perfect CV an
+length and stray HTML entities. **Run it before every send if you have a shell
+where the file is.** Most users don't, so check by hand instead: open the PDF,
+select the text and confirm it is selectable (not an image), one page, no
+tables or text boxes, contact line present, no stray `&amp;`. A perfect CV an
 ATS cannot parse does not exist.
 
 ---

@@ -1,7 +1,9 @@
 # The application tracker
 
 A spreadsheet the candidate can open and read. It is the system's memory —
-`seen.json` is for the machine, the tracker is for the human.
+`seen.json` is for the machine, the tracker is for the human. With no
+`seen.json` — the normal case — the tracker *is* the dedup list, and the
+applied/ruled-out lists in memory back it up.
 
 Keep it in whatever the candidate already uses (Google Sheets, Excel, a Claude
 artifact). `tools/tracker_template.csv` is a starting point.
@@ -15,7 +17,7 @@ One row per application. Columns:
 | Column | What goes in it |
 |---|---|
 | **Tier** | A / B / C / D — gut-level fit, A = apply today |
-| **Score** | 0-100, from `screen.py` |
+| **Score** | 0-100, from `screen.py`. No script? **Leave it blank** and rely on Tier — an invented number is worse than an empty cell. |
 | **Company** | Plain name, plus a parenthetical of what they do |
 | **Role** | Title as a link to the posting |
 | **Status** | Dropdown — see below |

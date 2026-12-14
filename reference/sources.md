@@ -8,10 +8,13 @@ one has. "Usable" = survives a Hebrew-requirement filter.
 ## Tier 1 — the ones that pay off
 
 ### jobs.secrettelaviv.com
-**The single best source for an English-speaking candidate.** It is a board for
-English speakers in Israel and it publishes the **required Hebrew level as a
-structured field on every ad** — Basic / Conversational / Fluent / Native. No
-other board does this, and it is exactly the filter you need.
+**A strong source for an English-speaking candidate**: a board aimed at English
+speakers in Israel, so the base rate of Hebrew-free roles is far better than on
+LinkedIn. Ads here often state the Hebrew level expected, which is exactly the
+filter you need — but **do not assume it is a structured field you can filter
+on**. The site is JavaScript-heavy: a plain fetch returns the category nav and
+little else, and no language filter was visible that way. Open it in a browser
+and read the ads.
 
 - Browse by category from the top nav (Sales, Account Management, Marketing,
   Product, Operations, Data, Engineering, Entry Level).
@@ -62,8 +65,10 @@ aggregators.
 
 ### nbn.org.il/jobboard (Nefesh B'Nefesh)
 Aimed at olim, so a higher share of Hebrew-free roles. Many are posted through
-NBN's own recruitment arm without naming the employer. Readable with a plain
-fetch.
+NBN's own recruitment arm without naming the employer. **Needs a browser**: a
+plain fetch returns about three featured jobs plus a notice that JavaScript is
+required, against a board that advertises over a thousand. If you fetch it and
+see three jobs, that is the JavaScript wall, not an empty board.
 
 ### janglo.net
 English-speaking community board. Low volume, little noise.
