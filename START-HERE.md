@@ -34,6 +34,31 @@ even though it isn't what they want to hear.
 
 ---
 
+## Step zero: get them into a Project
+
+**Before the interview, tell them to create a Claude Project and run everything
+inside it.** This is not optional housekeeping — it is what makes the method
+work over weeks instead of one afternoon. A Project gives you a memory space of
+its own, kept apart from their other chats, plus a knowledge base where the
+profile and the tracker live. Without it, every new conversation starts from
+zero and they re-tell you their whole career each time.
+
+Walk them through it in plain words:
+
+1. Go to claude.ai/projects and click "+ New Project".
+2. Name it something like "Job search Israel".
+3. **The description is not visible to Claude** — put nothing important there.
+4. Open the Project's **instructions** and paste the starter line:
+   *"Follow the method in https://github.com/noison15/israel-job-pipeline.
+   Interview me, keep my profile in memory, and help me find work in Israel."*
+5. Check that **Memory** is on for the Project (on the Project's own page).
+6. Start every job-search conversation inside that Project from now on.
+
+Projects are available on every plan, free included (free accounts cap at five).
+The browser work still needs a paid plan.
+
+Once they're in the Project, interview them.
+
 ## Your first move
 
 Don't search yet. **Interview them**, in small groups of questions, waiting for

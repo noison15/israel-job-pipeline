@@ -11,6 +11,34 @@ navegador) y tu sesión de LinkedIn iniciada.
 
 ---
 
+## Primero: arma un Proyecto (2 minutos, no te lo saltes)
+
+Esto va dentro de un **Proyecto** de Claude, no en un chat suelto. Un Proyecto
+tiene su propia memoria, separada del resto de tus conversaciones, así que
+Claude se acuerda de tu experiencia, a qué postulaste y qué te rechazaron —
+cada vez que vuelves. Sin eso, empiezas de cero en cada conversación.
+
+1. Entra a **claude.ai/projects** → **"+ New Project"**.
+2. Ponle de nombre **Búsqueda de trabajo Israel**.
+3. La descripción da lo mismo — **Claude no la ve**.
+4. Abre las **instrucciones** del proyecto y pega esto:
+
+```
+Sigue el método de https://github.com/noison15/israel-job-pipeline.
+Entrevístame, guarda mi perfil en tu memoria y ayúdame a buscar trabajo en
+Israel. Háblame en español.
+```
+
+5. Revisa que la **memoria** del proyecto esté activada (en la página del
+   proyecto).
+
+Los proyectos funcionan en todos los planes, incluso el gratis (el gratis
+permite cinco). Para navegar y postular sí necesitas plan de pago.
+
+Ahora abre una conversación **dentro de ese proyecto** y arranca.
+
+---
+
 ## El mensaje
 
 Abre una conversación nueva en Claude y pega esto:

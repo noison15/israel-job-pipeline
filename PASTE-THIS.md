@@ -11,6 +11,33 @@ and a LinkedIn account you're logged into.
 
 ---
 
+## First: make a Project (2 minutes, do not skip)
+
+Run this inside a Claude **Project**, not a loose chat. A Project has its own
+memory, kept separate from your other conversations, so Claude remembers your
+experience, what you applied to and what got rejected — every time you come
+back. Without it you start from scratch each conversation.
+
+1. Go to **claude.ai/projects** → **"+ New Project"**.
+2. Name it **Job search Israel**.
+3. Skip the description — **Claude cannot see it**.
+4. Open the Project's **instructions** and paste this:
+
+```
+Follow the method in https://github.com/noison15/israel-job-pipeline.
+Interview me, keep my profile in memory, and help me find work in Israel.
+Talk to me in English.
+```
+
+5. Make sure **Memory** is on for the Project (on the Project's page).
+
+Projects work on every plan, free included (free accounts get five). The
+browsing and applying still need a paid plan.
+
+Now open a conversation **inside that Project** and start.
+
+---
+
 ## The prompt
 
 Copy everything inside the box and paste it into a new Claude conversation.

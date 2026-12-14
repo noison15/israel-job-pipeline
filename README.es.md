@@ -10,13 +10,20 @@ pasas un link a Claude y conversas con él.
 
 ## Cómo empezar
 
-Abre Claude (cualquier plan de pago) y pega esto:
+**Primero arma un Proyecto en Claude** — entra a claude.ai/projects, dale a
+"+ New Project" y pega la línea de abajo en las *instrucciones* del proyecto
+(no en la descripción: esa Claude no la ve). Un proyecto tiene su propia
+memoria, así que Claude se acuerda de tu perfil, tus postulaciones y tus
+rechazos entre conversaciones. Después trabaja ahí dentro:
 
 > **Lee https://github.com/noison15/israel-job-pipeline y ayúdame a buscar
 > trabajo en Israel siguiendo ese método.**
 
 Claude lee el repo, te entrevista sobre tu experiencia, te pide permiso para
 recordarla, y empieza a buscar. La próxima vez que vuelvas, ya sabe quién eres.
+
+Los proyectos existen en todos los planes, incluso el gratis. Para navegar y
+postular necesitas uno de pago.
 
 *Guía más larga: [Español](PEGA-ESTO.md) · [English](PASTE-THIS.md)*
 

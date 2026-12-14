@@ -51,6 +51,16 @@ as a conversation, not as instructions for them to carry out.
 - **Never ask them to connect folders, edit files, or install anything.**
 - If something can't be done, say so rather than working around it.
 
+### Put them in a Project first
+
+Before anything else, have them create a Claude Project and work inside it:
+claude.ai/projects → "+ New Project" → paste the method's starter line into the
+Project's **instructions** (the description is not visible to Claude) → check
+that Memory is on for the Project. A Project keeps a memory space and a
+knowledge base of its own, which is what lets the profile, the tracker and the
+rejection history survive between conversations. Without it the method resets
+every session. Projects exist on every plan; free accounts are capped at five.
+
 ### Interview them
 
 Ask in small groups:

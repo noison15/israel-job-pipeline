@@ -10,7 +10,11 @@ talk to it.
 
 ## How to start
 
-Open Claude (any paid plan) and paste this:
+**Make a Claude Project first** — go to claude.ai/projects, click "+ New
+Project", and paste the line below into the Project's *instructions* (not the
+description: Claude can't see that one). A Project has its own memory, so
+Claude remembers your profile, your applications and your rejections between
+conversations. Then work inside it:
 
 > **Read https://github.com/noison15/israel-job-pipeline and help me find a job
 > in Israel following that method.**
@@ -18,6 +22,9 @@ Open Claude (any paid plan) and paste this:
 Claude reads the repo, interviews you about your experience, asks permission to
 remember it, and starts searching. Next time you come back, it already knows
 who you are.
+
+Projects exist on every plan, free included. The browsing and applying need a
+paid one.
 
 *Longer walkthrough: [English](PASTE-THIS.md) · [Español](PEGA-ESTO.md)*
 
