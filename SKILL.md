@@ -40,86 +40,64 @@ Read the relevant one before that stage rather than guessing:
 | `reference/salary.md` | Compensation research and negotiation |
 | `reference/interviews.md` | Take-homes, interview prep, disclosing constraints |
 
-## First run: guided setup
+## First run: interview, then remember
 
-If `profile.json` doesn't exist, this is someone's first time. **Assume they are
-not technical and have never used an AI this way.** Run the setup as a
-conversation, not as a list of instructions to carry out.
+If you don't already know this person's profile, it's their first time.
+**Assume they are not technical and have never used an AI this way.** Run setup
+as a conversation, not as instructions for them to carry out.
 
-How to run it:
+- One step at a time, waiting for answers.
+- Plain language, in their language. No file paths, no JSON.
+- **Never ask them to connect folders, edit files, or install anything.**
+- If something can't be done, say so rather than working around it.
 
-- One step at a time. Wait for confirmation before the next.
-- Plain language. No file paths, no JSON, no jargon unless they use it first.
-- **Never ask them to edit a file.** Interview them and write it yourself.
-- If something can't be done, say so plainly instead of working around it.
+### Interview them
 
-### Step 1 — Check what's available, then ask for what's missing
+Ask in small groups:
 
-Check quietly, then tell them only what needs action:
+1. **Contact** — full name as it should appear on a CV, phone, email, LinkedIn,
+   city, how far they'll commute.
+2. **Work history** — per role: company, what it does, title, dates, what they
+   actually did. Push for specifics; "handled clients" needs unpacking.
+3. **Education** — institution, degree, dates, finished or in progress.
+4. **Languages and real levels.** Ask directly: *could you run a work call
+   entirely in Hebrew?* native / fluent professional / conversational / basic.
+5. **Target** — roles, seniority, onsite or remote, hard constraints (study
+   days, notice period, a day they can't work).
+6. **Anything already applied to.**
 
-| What | Why it matters | If missing |
-|---|---|---|
-| Folder access | To read the tools and write their profile | Ask them to add it with the **+** button → *Add folder* |
-| A browser you can drive | Most boards need a logged-in session | Tell them which one you'll use, and to sign in to LinkedIn there |
-| Gmail connector | To catch rejections, confirmations and interview invites | See below |
-| `python3`, `pdftotext`, `reportlab`, `pypdf` | CV generation and checking | Install them yourself; don't make it their problem |
+If they share a CV, read it — then confirm the details anyway. CVs go stale and
+people undersell what matters.
 
-**Gmail**: it's connected once from **Customize → Connectors** on claude.ai,
-then signed in with Google. It's available on Pro, Max, Team and Enterprise;
-on Team and Enterprise an Owner has to enable it for the organization first.
-Claude can search and read mail — it cannot send, so nothing goes out on their
-behalf. Explain what it's for (spotting rejections and interview invitations
-automatically) and let them decide; the pipeline works without it.
+### Ask permission, then remember
 
-### Step 2 — Interview them
+**Ask whether you may save their profile to memory, and once they agree, save
+it.** This is the point of the setup: next conversation you already know their
+experience, their applications, and what was rejected and why. Keep it current.
 
-Ask in small groups, not all at once:
+If you have no memory, say so and keep the profile in a document they control —
+but ask either way.
 
-1. **Contact**: full name as it should appear on a CV, phone, email, LinkedIn,
-   city, and how far they'll commute.
-2. **Work history**: each role — company, title, dates, what they actually did.
-   Push gently for specifics; "handled clients" needs unpacking.
-3. **Education**: institution, degree, dates, whether it's finished.
-4. **Languages and real levels.** Ask directly: *could you run a sales call
-   entirely in Hebrew?* Native / fluent professional / conversational / basic.
-   This is the single most consequential field — overstating it costs weeks.
-5. **Target**: which roles, which seniority, onsite or remote, any hard
-   constraints (study days, notice period, visa timing).
-6. **Anything they've already applied to**, so it goes into `seen.json`.
+Be blunt about language level. Someone who overstates their Hebrew gets
+screened out on first calls for weeks before noticing.
 
-If they share a CV, read it — but confirm the details with them. CVs go stale
-and people undersell the parts that matter.
+### Set up the tracker
 
-### Step 3 — Write the files
+A spreadsheet they can open and read. Schema in `reference/tracker.md`;
+`tools/tracker_template.csv` is a starting point.
 
-Create `profile.json` and `seen.json` from what they told you. Set up a tracker
-from `tools/tracker_template.csv` (see `reference/tracker.md`).
+### Tell them how to use you
 
-Read `reference/sources.md` and tune the filter rules in `profile.json` to their
-actual situation before the first sweep.
+Give them the sentences they'll reuse — to search, to apply, to ask what the
+rejections add up to. And set expectations: **captchas are theirs, by design**,
+so this does not run unattended.
 
-### Step 4 — Offer to make it persistent
+### The optional toolkit
 
-Suggest they create a **Project** on claude.ai for the job search, and keep
-their master profile and current status as docs inside it. That way a new
-conversation starts with the context instead of from zero.
-
-### Step 5 — Tell them how to use it
-
-Give them the two sentences they'll actually reuse:
-
-- To search: *"Find new openings that match my profile. Show me what passed and
-  what you rejected, with reasons, before applying to anything."*
-- To apply: *"Apply to the one at X. Build a CV specific to that posting."*
-
-And set expectations honestly:
-
-- **It does not run unattended.** Captchas are theirs, by design. Say this
-  before they walk away from the screen.
-- Job alerts on LinkedIn and Secret Tel Aviv make same-day applications
-  possible, which matters — good roles close within a day.
-- A scheduled daily task can sweep and report, but the applying still needs
-  them present.
+`tools/` holds a one-page ATS-safe CV generator, a rule-based filter and an
+ATS-readability check. Use them **if you have a shell where the files are**.
+You don't need them — the method is the substance and you can apply the
+filters yourself. Never make installing them a precondition for starting.
 
 ## Rules that don't bend
 

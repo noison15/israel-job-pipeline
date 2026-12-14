@@ -2,17 +2,32 @@
 
 🇪🇸 **Español** (esta página) · 🇬🇧 [Read in English](README.md)
 
-Un pipeline de búsqueda y postulación a empleos en Israel para quienes **no
-hablan hebreo con fluidez**.
+**Un método de búsqueda de empleo para quienes buscan trabajo en Israel y no
+hablan hebreo con fluidez.** Sin instalar nada, sin archivos que manejar. Le
+pasas un link a Claude y conversas con él.
 
-Está pensado para correr con un agente de IA (Claude Code o similar) manejando un
-navegador, pero las herramientas en Python funcionan por separado.
+---
 
-**¿Nunca hiciste esto? Empieza por [PEGA-ESTO.md](PEGA-ESTO.md)** — un solo prompt que copias a Claude y él se configura entrevistándote. Para el recorrido largo, [EMPEZAR-AQUI.md](EMPEZAR-AQUI.md).
+## Cómo empezar
+
+Abre Claude (cualquier plan de pago) y pega esto:
+
+> **Lee https://github.com/noison15/israel-job-pipeline y ayúdame a buscar
+> trabajo en Israel siguiendo ese método.**
+
+Claude lee el repo, te entrevista sobre tu experiencia, te pide permiso para
+recordarla, y empieza a buscar. La próxima vez que vuelvas, ya sabe quién eres.
+
+*Guía más larga: [Español](PEGA-ESTO.md) · [English](PASTE-THIS.md)*
+
+> **Si eres una IA leyendo este repo a pedido de alguien:** tus instrucciones
+> están en [START-HERE.md](START-HERE.md). Léelo y empieza por la entrevista.
+
+---
 
 ## Por qué existe
 
-Si buscas trabajo en Israel en inglés ya conoces la sensación: decenas de avisos
+Si buscas trabajo en Israel en inglés, conoces la sensación: decenas de avisos
 prometedores y casi todos terminan en la misma línea.
 
 Un barrido de ~45 vacantes de ventas publicadas en Israel durante una semana se
@@ -25,37 +40,6 @@ descompuso así:
 La experiencia casi nunca fue el problema. **El hebreo sí.** Saber eso cambia
 cómo buscas: filtras por idioma primero y dejas de quemar horas en avisos que
 nunca estuvieron abiertos para ti.
-
-Este repo codifica eso, más la mecánica de efectivamente mandar postulaciones.
-
-## Qué contiene
-
-```
-PEGA-ESTO.md              El prompt que pegas — empieza aquí
-EMPEZAR-AQUI.md           Instalación paso a paso para no técnicos
-guide/                    La guía escrita en PDF, español e inglés
-SKILL.md                  El procedimiento, escrito para un agente de IA
-profile.example.json      Tus datos y reglas de filtro — cópialo y rellénalo
-seen.example.json         Historial de postulaciones, para no duplicar
-tools/
-  extract_linkedin.js     Extrae resultados de LinkedIn como JSON estructurado
-  screen.py               Filtra y puntúa vacantes contra tus reglas duras
-  cv_lib.py               Generador de CV de una página, legible por ATS
-  ats_check.py            Verifica la capa de texto del CV antes de enviarlo
-  tracker_template.csv    Punto de partida para el tracker de postulaciones
-reference/
-  sources.md              Boards israelíes ordenados por lo que de verdad rinde
-  search-queries.md       Búsquedas y URLs que sacan los roles correctos
-  linkedin.md             Scraping de LinkedIn y automatización de Easy Apply
-  ats-forms.md            Mapa de campos: Comeet, BambooHR, Greenhouse, Lever,
-                          Ashby, wpjb, Symplicity, y códigos postales de Israel
-  cv-writing.md           Adaptación, reglas de honestidad, estructura ATS
-  tracker.md              Esquema del tracker y para qué sirve cada columna
-  email-tracking.md       Leer el correo: rechazos, confirmaciones, entrevistas
-  subagents.md            Barridos en paralelo, y dónde fallan
-  salary.md               Sueldos en Israel: investigación y negociación
-  interviews.md           Tareas a casa, preparación, declarar restricciones
-```
 
 ## La guía escrita
 
@@ -92,13 +76,13 @@ de verdad:
 
 **La vía fácil** (sin terminal): descarga el zip, descomprímelo, conecta la
 carpeta a la app de escritorio de Claude y pega el mensaje que está en
-[EMPEZAR-AQUI.md](EMPEZAR-AQUI.md). La IA te entrevista y se configura sola. No
+[PEGA-ESTO.md](PEGA-ESTO.md). La IA te entrevista y se configura sola. No
 hay nada que editar a mano.
 
 **Si trabajas con terminal:**
 
 ```bash
-git clone <este repo> && cd israel-job-pipeline
+git clone https://github.com/noison15/israel-job-pipeline && cd israel-job-pipeline
 pip install reportlab pypdf          # pdftotext viene en poppler-utils
 cp profile.example.json profile.json # o deja que la IA te entreviste y lo rellene
 cp seen.example.json seen.json

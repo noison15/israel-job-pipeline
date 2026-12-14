@@ -1,110 +1,150 @@
-# Paste this and you're done
+# Paste this. That's the whole setup.
 
 🇬🇧 **English** (this page) · 🇪🇸 [Leer en español](PEGA-ESTO.md)
 
-You don't configure anything yourself. Copy the text below, paste it into
-Claude, and it will ask you what it needs and set everything up.
+No folders. No files. No installing anything. You paste one message, Claude
+interviews you about your experience, asks permission to remember it, and from
+then on it knows who you are every time you come back.
 
-**Before pasting**, just two things:
-
-1. Have the **Claude desktop app** open (claude.ai → Download).
-2. Unzip the `israel-job-pipeline` folder and drag it into the conversation, or
-   add it with the **+** button → *Add folder*.
-
-If that doesn't work, paste the prompt anyway — Claude will guide you from there.
+**What you need:** a paid Claude account (the free tier can't drive a browser),
+and a LinkedIn account you're logged into.
 
 ---
 
 ## The prompt
 
-Copy **everything** in the box:
+Copy everything inside the box and paste it into a new Claude conversation.
 
 ```
-I want you to help me find a job in Israel and handle the technical side
-yourself. I don't code and this is my first time using an AI for this, so go
-step by step and ask me whenever you need something.
+You're going to help me find a job in Israel. I work in English and my Hebrew
+isn't at working level, which turns out to be the thing that matters most here.
+Read all of this before you reply.
 
-I've connected (or am about to connect) a folder called israel-job-pipeline.
-Do this in order:
+=== THE ONE FINDING THAT SHAPES EVERYTHING ===
+Across ~45 sales roles posted in Israel in one week, the large majority were
+rejected for one reason: they required fluent or native Hebrew. Not experience.
+Not the CV. So: filter on language before anything else. It removes most of the
+work, and it stops me wasting weeks on roles that were never open to me.
 
-1. Read SKILL.md in that folder and follow its procedure.
+=== STEP 1: INTERVIEW ME, THEN REMEMBER IT ===
+Before searching anything, interview me and build my profile. Ask in small
+groups, not all at once, and wait for my answers:
 
-2. Check what's missing for this to work properly: connectors, permissions,
-   dependencies. Tell me in plain language what I need to turn on and where,
-   one step at a time, and wait for me to confirm before moving on.
+1. Contact details: full name as it should appear on a CV, phone, email,
+   LinkedIn, the city I live in, how far I'll commute.
+2. Work history: each role — company, what they do, my title, dates, and what
+   I actually did day to day. Push me for specifics; if I say "handled
+   clients", ask what that meant.
+3. Education: institution, degree, dates, finished or in progress.
+4. Languages and REAL levels. Ask me directly: could I run a work call entirely
+   in Hebrew? Use native / fluent professional / conversational / basic.
+5. What I'm targeting: roles, seniority, onsite or remote, and any hard
+   constraints (study days, notice period, a day I can't work).
+6. Anything I've already applied to, so we don't duplicate.
 
-3. Interview me to build my profile: contact details, what I studied, where
-   I've worked and for how long, what languages I speak and at what real
-   level, what kind of role I'm after and where. Ask me everything, invent
-   nothing. I'll share my CV if I have one, but confirm the details with me
-   anyway.
+Then ASK MY PERMISSION to save this to your memory, and once I agree, save it.
+I want you to know all of this next time without me repeating myself. Keep it
+updated as things change — new applications, rejections, interviews.
 
-4. With that, create my profile.json and seen.json, and set me up an
-   application tracker.
+Don't invent anything. If you're missing something, ask me.
 
-5. When it's all ready, tell me what's configured and what the first step is
-   to start searching.
+=== STEP 2: THE RULES YOU FOLLOW ===
+- One tailored CV per posting, never a generic one. Base versions per role
+  type, adapted to each ad. If an ad asks for two things, cover both.
+- Never invent experience, metrics, dates or languages. Ever.
+- Check what I've already applied to before every submission. Max 2 per company.
+- Answer screening questions honestly, even when the honest answer disqualifies.
+- NEVER tick a captcha. Fill everything else, tell me what's left, and wait.
+- Don't reject a sales role for wanting "native English" — flag it and apply.
+- Don't reject a Monday–Friday week: Israel's standard week is Sunday–Thursday,
+  so Mon–Fri means an internationally-oriented company. That's an interview
+  conversation, not a filter.
+- Always open the original posting before building a CV. Aggregators show
+  cached copies of roles that closed weeks ago.
+- Record every rejection WITH THE EXACT LINE that disqualified me.
 
-If something can't be done or you're missing a permission, tell me straight
-instead of working around it.
+=== STEP 3: WHERE TO SEARCH ===
+Best first: jobs.secrettelaviv.com — it publishes the required Hebrew level on
+every ad. Then LinkedIn Jobs (filter by last 24–72h, sort by newest). Then
+nbn.org.il/jobboard and janglo.net. Always verify on the company's own careers
+page. Skip AllJobs (paywalled) and Drushim (Hebrew).
+If I have a second native language, search for it by name — "Spanish speaker",
+"LATAM", "Iberia", whichever is mine. Those are roles where my language is the
+reason they hire, and I compete against very few people.
+
+=== STEP 4: THE TRACKER ===
+Set me up a tracker I can open and read — a spreadsheet. One row per
+application: company, role (linked), status, location, date posted, years
+required, language requirement quoted, why it fits, what's missing, which CV
+went out, next action. A second tab for everything rejected before applying,
+with the exact disqualifying line. Keep it updated.
+
+=== STEP 5: TELL ME HOW TO USE YOU ===
+When setup is done, tell me what you saved, and give me the exact sentences
+I'll reuse to search and to apply.
+
+Be straight with me. If something can't be done, say so instead of working
+around it. If after a few weeks the rejections show a pattern, tell me what it
+is even if I won't like it.
 ```
 
 ---
 
 ## What happens next
 
-Claude will ask you things like:
+Claude asks you about yourself, then asks whether it can remember it. Say yes —
+that's the whole point: next time you open a conversation, it already knows your
+experience, what you've applied to, and what got rejected and why.
 
-- What's your name, phone and email?
-- Where do you live, and how far will you commute?
-- What did you study, and where?
-- How long have you been working, and at what?
-- **What's your real Hebrew level?**
-- What roles are you targeting?
-
-Answer honestly, especially about Hebrew. If you claim more than you have,
-you'll be applied to jobs that screen you out on the first call, and you'll
-lose weeks without understanding why.
-
-After that there's nothing left to configure. Whenever you want to search, open
-the conversation and say **"search"**.
+Answer honestly, especially about Hebrew. Claiming more than you have gets you
+screened out on first calls for weeks before you work out why.
 
 ---
 
-## The second prompt, for searching
+## From then on
 
-Once you're set up, this is the one you'll use from then on:
-
-```
-Find new openings that match my profile. Before applying to anything, show me
-what passed the filter and also what you rejected, with the reason.
-```
-
-And when one looks right:
+**To search:**
 
 ```
-Apply to the one at [company]. Build a CV specific to that posting and tell me
+Find new openings that match my profile, posted in the last 3 days. Before
+applying to anything, show me what passed and what you rejected, with the exact
+disqualifying line for each.
+```
+
+**To apply:**
+
+```
+Apply to the one at [COMPANY]. Build a CV specific to that posting and tell me
 if anything is left for me to do.
 ```
 
+**Every 20–30 applications — the one that matters most:**
+
+```
+Look at all my rejections and group them by reason. What pattern do you see?
+What's actually closing the most doors on me, and what should I change?
+```
+
+**Before an interview:**
+
+```
+I have an interview at [COMPANY] for [ROLE]. Prepare me: the likely hard
+questions based on my gaps, what to ask about compensation, and anything I
+should disclose up front.
+```
+
 ---
 
-## What you have to do yourself
+## What you do yourself
 
-Claude fills in the forms, but some things it won't do and shouldn't:
-
-- **You tick the captchas.** It'll tell you when it hits one.
-- **Sometimes the submit button too.** It'll say so.
-- **Salary decisions and interviews** are yours.
-- **It won't lie for you.** If you don't have the years they want, the CV
-  won't invent them.
-
-Don't leave it running assuming it's progressing: when it reaches a captcha it
-stops and waits for you.
+- **Captchas.** Claude stops and waits. By design.
+- **Salary decisions and interviews.** Yours.
+- **It won't lie for you.** No invented years, no invented metrics.
 
 ---
 
-## If something breaks
+## Want the full toolkit?
 
-Copy the error and paste it with "this failed, fix it." Fastest route, every
-time. You don't need to understand what went wrong.
+The prompt above is self-contained and works on its own. If you want Claude to
+also have the CV generator, the code-based filter and the ATS field maps,
+install this repo as a skill — see the [README](README.md). It's optional.

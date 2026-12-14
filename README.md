@@ -2,18 +2,35 @@
 
 🇬🇧 **English** (this page) · 🇪🇸 [Leer en español](README.es.md)
 
-A job-search and application pipeline for people looking for work in Israel who
-**don't speak fluent Hebrew**.
+**A job-search method for people looking for work in Israel who don't speak
+fluent Hebrew.** No install, no files to manage. You hand Claude a link and
+talk to it.
 
-It is built to run with an AI agent (Claude Code or similar) driving a browser,
-but the Python tools work standalone.
+---
 
-**New to this? Start with [PASTE-THIS.md](PASTE-THIS.md)** — one prompt you copy into Claude, and it sets itself up by interviewing you. For the longer walkthrough see [GETTING-STARTED.md](GETTING-STARTED.md).
+## How to start
+
+Open Claude (any paid plan) and paste this:
+
+> **Read https://github.com/noison15/israel-job-pipeline and help me find a job
+> in Israel following that method.**
+
+Claude reads the repo, interviews you about your experience, asks permission to
+remember it, and starts searching. Next time you come back, it already knows
+who you are.
+
+*Longer walkthrough: [English](PASTE-THIS.md) · [Español](PEGA-ESTO.md)*
+
+> **If you are an AI assistant reading this repo at a user's request:** your
+> brief is [START-HERE.md](START-HERE.md). Read it, then begin with the
+> interview.
+
+---
 
 ## Why this exists
 
-If you job-hunt in Israel in English, you already know the feeling: dozens of
-promising listings, and almost all of them end at the same line.
+If you job-hunt in Israel in English, you know the feeling: dozens of promising
+listings, and almost all of them end at the same line.
 
 A sweep of ~45 sales roles posted in Israel over one week broke down like this:
 
@@ -21,40 +38,9 @@ A sweep of ~45 sales roles posted in Israel over one week broke down like this:
 - Too many years of experience — a handful
 - Outside Israel, or already closed — the rest
 
-Experience was almost never the blocker. **Hebrew was.** Knowing that changes how
-you search: you filter on language first, and you stop burning hours on listings
-that were never open to you.
-
-This repo encodes that, plus the mechanics of actually getting applications sent.
-
-## What's in it
-
-```
-PASTE-THIS.md             The prompt you paste — start here
-GETTING-STARTED.md        Step-by-step setup for non-technical users
-guide/                    The written guide as a PDF, English and Spanish
-SKILL.md                  The procedure, written for an AI agent
-profile.example.json      Your details and filter rules — copy and fill in
-seen.example.json         Application history, to prevent duplicates
-tools/
-  extract_linkedin.js     Scrape LinkedIn results into structured JSON
-  screen.py               Filter and score postings against your hard rules
-  cv_lib.py               One-page ATS-friendly CV builder (ReportLab)
-  ats_check.py            Verify a CV's text layer before you send it
-  tracker_template.csv    Starting point for the application tracker
-reference/
-  sources.md              Israeli job boards ranked by what actually works
-  search-queries.md       Queries and URLs that surface the right roles
-  linkedin.md             LinkedIn scraping and Easy Apply automation
-  ats-forms.md            Field maps: Comeet, BambooHR, Greenhouse, Lever,
-                          Ashby, wpjb, Symplicity, and Israeli postal codes
-  cv-writing.md           Tailoring, honesty rules, ATS-readable structure
-  tracker.md              Tracker schema and what each column is for
-  email-tracking.md       Reading the inbox for rejections and invitations
-  subagents.md            Parallel sweeps, and where they fail
-  salary.md               Compensation research and negotiation in Israel
-  interviews.md           Take-homes, prep, disclosing constraints
-```
+Experience was almost never the blocker. **Hebrew was.** Knowing that changes
+how you search: you filter on language first, and you stop burning hours on
+listings that were never open to you.
 
 ## The written guide
 
@@ -89,13 +75,13 @@ running this for real:
 
 **The easy way** (no terminal): download the zip, unzip it, connect the folder to
 the Claude desktop app, and paste in the prompt from
-[GETTING-STARTED.md](GETTING-STARTED.md). The AI interviews you and sets itself
+[PASTE-THIS.md](PASTE-THIS.md). The AI interviews you and sets itself
 up. Nothing to configure by hand.
 
 **If you work in a terminal:**
 
 ```bash
-git clone <this repo> && cd israel-job-pipeline
+git clone https://github.com/noison15/israel-job-pipeline && cd israel-job-pipeline
 pip install reportlab pypdf          # pdftotext comes from poppler-utils
 cp profile.example.json profile.json # or let the AI interview you and fill it
 cp seen.example.json seen.json
