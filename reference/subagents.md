@@ -23,12 +23,17 @@ A sensible split:
 
 ## What they cannot do
 
-**They cannot read ATS boards.** Requests to `boards-api.greenhouse.io`,
-`job-boards.greenhouse.io`, `api.lever.co` and `comeet.co` come back 403 from
-the egress proxy. This was verified: a subagent assigned to sweep company ATS
-boards returned almost nothing and correctly reported why.
+**They may not be able to reach ATS boards — check, don't assume.** In the
+session this repo was built in, shell requests to `boards-api.greenhouse.io`,
+`job-boards.greenhouse.io`, `api.lever.co` and `comeet.co` came back 403: the
+sandbox's network allowlist blocked them, and a subagent sweeping ATS boards
+returned almost nothing.
 
-Anything on an ATS has to go through the browser, in the main session.
+**That was one environment's shell, not a property of agents.** A later check
+with an ordinary web-fetch tool loaded a Greenhouse board fine, titles and all.
+So: try the fetch tool first, and fall back to the browser only when it
+actually fails. Treating the block as universal means never trying the one
+source `reference/sources.md` calls definitive for whether a posting is live.
 
 **They cannot be trusted on liveness.** Fetch tools return cached copies. A
 subagent reported a role as a strong match; the Lever URL 404'd when opened.

@@ -138,9 +138,18 @@ them yourself.
 | "Native English speaker" | **Apply anyway** for sales and CS. Never reject on this. |
 | Hebrew mentioned with no level | **Open the posting and judge.** Interview topic, not a filter. |
 
-**Experience.** Reject above **3 years** required for a sales role, above
-**2 years** for anything else. A range counts by its floor: "3-5 years" is 3.
-Treat "or equivalent", "a plus" and "preferred" as not required.
+**Experience. Derive the cap from THEIR years, don't copy mine.** Ask in the
+interview how many years they have in the kind of role they're targeting, then:
+
+- **Sales roles:** reject above *their years + 1*.
+- **Everything else:** reject above *their years*.
+
+The defaults in `profile.example.json` (3 and 2) are one candidate's numbers,
+from someone with about two years. For an oleh with eight years of sales behind
+them, those caps would reject most of their market — which is the opposite of
+the point. A range counts by its floor: "3-5 years" is 3. Treat "or
+equivalent", "a plus" and "preferred" as not required, and read the number from
+the requirements, not from a "nice to have" line further down.
 
 **Everything else.** Reject commission-only and "no base salary". Max **2
 applications per company**, ever. Reject a location outside their stated
@@ -148,8 +157,16 @@ commute. Do **not** reject a Monday-Friday week — that is negotiable and worth
 raising in the interview, not a disqualifier.
 
 **Scoring.** The tracker has a Score column fed by the script. Without the
-script, **leave Score blank** rather than inventing a number, and use the Tier
-column: A = apply today, B = this week, C = only if the week is thin, D = don't.
+script, **leave Score blank** rather than inventing a number, and tier by this
+rubric so A means the same thing twice:
+
+- **A** — passes every hard filter, years at or under the cap, and the role is
+  one they named. Apply today.
+- **B** — passes every hard filter but is adjacent: a title they didn't name, or
+  years at the cap. This week.
+- **C** — passes, but something real is off (location at the edge of the
+  commute, vague language requirement). Only if the week is thin.
+- **D** — would need a filter bent. Don't; record it as ruled out instead.
 
 ---
 
@@ -177,9 +194,13 @@ writing that file — you are holding the same content in memory.
 This is the step most likely to strand you. A tailored CV has to become a file
 that an upload field accepts.
 
-- **Browser available:** build the PDF, deliver it to them as a file, and
-  attach it from the browser's file picker. After it attaches on Greenhouse the
-  `input[type=file]` disappears from the DOM — that is success, not an error.
+- **Browser available:** note that the PDF you build and the browser you drive
+  are usually **on different machines** — the file lives in your sandbox, the
+  file picker shows the user's own disk. So: build the PDF, **send it to them
+  as a file and wait for them to save it**, then click the upload field and
+  have them pick it. Don't promise a hands-off upload you can't deliver. After
+  it attaches on Greenhouse the `input[type=file]` disappears from the DOM —
+  that is success, not an error.
 - **No shell to build a PDF:** write the CV text, hand it to them, and have
   them export it. Name it exactly as they want it to appear.
 - **No browser:** shortlist and write the CVs, and tell them plainly that they

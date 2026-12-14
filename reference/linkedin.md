@@ -43,8 +43,16 @@ equivalent in the account's language) and contains the page counter. Several
 nodes match; the right one is the shortest.
 
 Flow: Next → Next → Review → Submit application. The buttons are labelled in the
-**account's interface language**, not the ad's — a Spanish-language account
-shows `Siguiente`, `Revisar`, `Enviar solicitud`. Match on either.
+**account's interface language**, not the ad's. Match on all three:
+
+| English | Hebrew | Spanish |
+|---|---|---|
+| `Next` | `הבא` | `Siguiente` |
+| `Review` | `סקירה` | `Revisar` |
+| `Submit application` | `שליחת מועמדות` | `Enviar solicitud` |
+
+A Hebrew-interface account is the likeliest case for someone living in Israel,
+even when they read the ads in English.
 
 **Uploading the right CV is the critical point.** LinkedIn keeps every previous
 CV and displays them all with the same filename. Upload the new one and **verify

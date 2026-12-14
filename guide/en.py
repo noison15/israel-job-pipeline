@@ -30,13 +30,13 @@ box('What this means for you',
     ['If you\'ve spent months thinking "my CV isn\'t good enough," you\'re probably misdiagnosing '
      'it. What you\'re missing is Hebrew, and that completely changes what you should do with '
      'your time.','',
-     'A candidate with your exact CV plus working Hebrew would have several times as many roles '
+     'A candidate with your exact CV plus working Hebrew would have had many more of these roles '
      'available. Your ceiling is not your experience.']),
 
 P('The six principles','h1'), RULEF(),
 
 P('1. Filter on language before anything else','h2'),
-P('This is the filter that removes 80% of the work. Before reading responsibilities, before '
+P('This is the filter that removed most of the work in my own search. Before reading responsibilities, before '
   'thinking about the CV, before getting excited: find the language requirement.'),
 P('And learn to read it properly. These are not the same:'),
 B('<b>"Fluent Hebrew", "Native Hebrew", "Hebrew – must"</b> → reject, don\'t waste the time.'),
@@ -98,18 +98,22 @@ P('The prompts, ready to copy','h1'), RULEF(),
 P('These assume you\'re using the companion tool with an AI assistant. Paste them as they are.'),
 
 P('1. First time, to set everything up','h2'),
-box('Copy this whole thing',
-    ['<font face="Courier">I want you to help me find a job in Israel and handle the technical '
-     'side yourself. I don\'t code and this is my first time using an AI for this, so go step '
-     'by step and ask me whenever you need something.</font>','',
-     '<font face="Courier">Read https://github.com/noison15/israel-job-pipeline and '
-     'follow the method in it, starting with START-HERE.md.</font>','',
-     '<font face="Courier">Then: check what\'s missing for this to work (connectors, '
-     'permissions, dependencies) and tell me in plain language what I need to turn on and '
-     'where, one step at a time. Interview me to build my profile: contact details, education, '
+P('Do this once: go to claude.ai/projects, click "+ New Project", name it "Job search Israel", '
+  'and paste the first box below into the Project\'s <b>instructions</b> -- not the description, '
+  'which the AI cannot see. Then open a chat inside that Project and paste the second box.'),
+box('Into the Project instructions',
+    ['<font face="Courier">Follow the method in https://github.com/noison15/israel-job-pipeline. '
+     'Interview me, keep my profile in memory, and help me find work in Israel.</font>']),
+box('Into the first chat, inside that Project',
+    ['<font face="Courier">Let\'s start. I don\'t code and this is my first time using an AI for '
+     'this, so go step by step and ask me whenever you need something.</font>','',
+     '<font face="Courier">First tell me what you can and cannot do here: can you browse the web '
+     'and open job forms, or will I have to send the applications myself? Say it plainly before '
+     'we begin, not halfway through.</font>','',
+     '<font face="Courier">Then interview me to build my profile: contact details, education, '
      'work history, what languages I speak and at what real level, and what roles I\'m after. '
-     'Ask me everything, invent nothing. Then create my profile and tracker, and tell me what '
-     'the first step is.</font>','',
+     'Ask me everything, invent nothing. Ask my permission before saving any of it. Then set up '
+     'my tracker and tell me what the first step is.</font>','',
      '<font face="Courier">If something can\'t be done, tell me straight.</font>']),
 
 P('2. Every time you want to search','h2'),
@@ -121,7 +125,7 @@ box('Copy this',
 P('3. When a role looks right','h2'),
 box('Copy this',
     ['<font face="Courier">Apply to the one at [COMPANY]. Build a CV specific to that posting, '
-     'check an ATS can read it, and tell me if anything is left for me to do.</font>']),
+     'check it is ATS-readable if you are able to, and tell me if you are not, and tell me if anything is left for me to do.</font>']),
 
 P('4. Every 20 or 30 applications — the important one','h2'),
 box('Copy this',
@@ -147,8 +151,10 @@ PageBreak(),
 P('Where to look','h1'), RULEF(),
 table([['Source','Why','Verdict'],
        ['jobs.secrettelaviv.com',
-        'Board for English speakers. Publishes the required Hebrew level as a field on every ad.',
-        'The best, by far'],
+        'Aimed at English speakers, so far more of its ads are open to you. The Hebrew level is '
+        'usually stated in the ad text, but it is not a field you can filter on, and the site '
+        'needs a browser to read.',
+        'Start here'],
        ['LinkedIn Jobs',
         'Maximum volume and ads hours old. Filter by date, sort by most recent.',
         'Essential'],
@@ -254,9 +260,10 @@ box('1. Remote for foreign companies',
     ['Removes the Hebrew requirement entirely and opens markets where your other language goes '
      'from a footnote to the reason they hire you. It\'s the fastest strategic shift available.']),
 box('2. Hebrew to working level',
-    ['It is, literally, what\'s closing most of the doors. Six months of serious study opens the '
-     'bulk of the Israeli market. That\'s not consolation: it\'s the conclusion from counting the '
-     'rejections.']),
+    ['It is, literally, what was closing most of the doors in my search. Serious study is the slow '
+     'door-opener here. I am not going to put a number of months on it, because I do not have one '
+     '-- counting rejections tells you what the wall is, not how long it takes to climb. '
+     'That is not consolation: it is the conclusion from counting the rejections.']),
 P('Choosing between them is yours. But choose with the rejection count in front of you, not with '
   'a feeling that "it\'s tough out there." That\'s why principle four matters so much.'),
 

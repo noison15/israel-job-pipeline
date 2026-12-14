@@ -12,22 +12,24 @@ artifact). `tools/tracker_template.csv` is a starting point.
 
 ## Sheet 1: Openings
 
-One row per application. Columns:
+One row per application. Columns, in this order — `tools/tracker_template.csv`
+is this exact header row, so start from it if you can:
 
 | Column | What goes in it |
 |---|---|
 | **Tier** | A / B / C / D — gut-level fit, A = apply today |
-| **Score** | 0-100, from `screen.py`. No script? **Leave it blank** and rely on Tier — an invented number is worse than an empty cell. |
+| **Score** | From `screen.py` (it starts at 50 and adds bonuses, so it runs past 100 — treat it as a ranking number, not a percentage). No script? **Leave it blank** and rely on Tier — an invented number is worse than an empty cell. |
 | **Company** | Plain name, plus a parenthetical of what they do |
 | **Role** | Title as a link to the posting |
+| **URL** | The posting URL in plain text too — links break when the sheet is exported |
 | **Status** | Dropdown — see below |
 | **Location** | City plus onsite / hybrid / remote |
 | **Posted** | Date the ad went up, not the date you applied |
-| **Experience** | Years required, quoted, plus whether the candidate clears it |
-| **Languages** | Quoted language requirement. The single most predictive column |
+| **Experience required** | Years required, quoted, plus whether the candidate clears it |
+| **Language requirement** | Quoted, word for word. The single most predictive column |
 | **Why it fits** | Two lines, concrete. Which of their experience maps to which requirement |
 | **Gaps** | The honest version. What they'll get asked about |
-| **CV** | Which tailored version was sent |
+| **CV version** | Which tailored version was sent |
 | **Next action** | Date sent, how, what was answered to screening questions, when to follow up |
 
 ### Status values
@@ -58,7 +60,7 @@ search.
 
 ---
 
-## Sheet 3: Resumen / Summary
+## Sheet 3: Summary
 
 Counts that answer the only question that matters: *is this working?*
 

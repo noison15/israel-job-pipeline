@@ -1,5 +1,5 @@
 {
-  "_comment": "Copy to seen.json. Key = company name in lowercase; value = how many times you applied. The pipeline checks this BEFORE every submission so it never applies twice.",
+  "_comment": "Copy to seen.json. Key = company name in lowercase; value = how many times you applied. screen.py checks this while filtering, so a company you already applied to twice stops there. It is not a submit-time guard: before sending, check the tracker too.",
   "applied": {
     "example company": 1
   },

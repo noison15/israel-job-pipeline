@@ -1,6 +1,26 @@
-"""One-page ATS CV builder. build(out, spec) with spec keys:
-headline, summary, sections: list of (title, items) where items are
-('job', company, place, [(role, dates, [bullets])]) | ('para', text) | ('sub', text) | ('bullets', [..]) | ('edu',)
+"""One-page ATS CV builder.
+
+    build(out_path, spec) -> page count. Creates out_path's directory if needed.
+
+spec = {
+  "headline": "Sales Development Representative | Outbound to US Accounts",
+  "summary":  "Four to six lines written for THIS posting.",
+  "sections": [ (title, items), ... ]
+}
+
+Each item is one of:
+  ('job', company, place, [(role, dates, [bullet, ...]), ...])
+  ('para', text)            one paragraph; <b>bold</b> allowed
+  ('sub', text)             a small sub-heading inside a section
+  ('bullets', [text, ...])  bullets with no job header
+  ('edu',)                  renders PROFILE["education"] -- takes no arguments
+
+PROFILE["education"] entries are positional 4-tuples:
+  [heading, "Place | dates", left_column_fraction, "one line of detail"]
+The third value is the share of the row width given to the left column
+(0.68 means 68% heading / 32% place-and-dates). Keep it between 0.6 and 0.8.
+
+Text goes through reportlab's mini-HTML, so literal & must be written &amp;.
 """
 from reportlab.lib.pagesizes import A4
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
@@ -17,8 +37,9 @@ try:
         PROFILE = json.load(_f)
 except FileNotFoundError:
     raise SystemExit(
-        "Falta profile.json.\n"
-        "Copia profile.example.json a profile.json y rellenalo antes de generar CVs.")
+        "Missing profile.json.\n"
+        "Copy profile.example.json to profile.json and fill it in "
+        "before generating CVs.")
 ID = PROFILE["identity"]
 
 F, FB, FI = "Helvetica", "Helvetica-Bold", "Helvetica-Oblique"
@@ -38,6 +59,9 @@ EDU = [tuple(e) for e in PROFILE["education"]]
 
 
 def build(out, spec):
+    d = os.path.dirname(os.path.abspath(out))
+    if d:
+        os.makedirs(d, exist_ok=True)
     story = []
 
     def section(t):

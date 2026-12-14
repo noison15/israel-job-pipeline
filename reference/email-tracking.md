@@ -12,7 +12,7 @@ application. Check it at the start of each session.
 | "Thank you for applying to X" from an ATS domain | The application landed. Proof, when the form's own confirmation was ambiguous |
 | "An update on your application" | Almost always a rejection |
 | LinkedIn "Your application to…" / "Tu solicitud para el puesto de…" | A rejection relayed through LinkedIn. The subject arrives in the account's interface language, so match both. |
-| Interview scheduler invite | Move the row to `Entrevista` and read it carefully — see below |
+| Interview scheduler invite | Move the row to `Interview` and read it carefully — see below |
 | Nothing at all after ~2 weeks | Treat as a silent no for planning purposes, but don't close the row |
 
 ATS confirmation emails come from recognisable domains:

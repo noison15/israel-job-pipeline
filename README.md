@@ -1,33 +1,47 @@
 # Israel Job Pipeline
 
 **A job-search method for people looking for work in Israel who don't speak
-fluent Hebrew.** No install, no files to manage. You hand Claude a link and
-talk to it.
+fluent Hebrew.** No files to manage and nothing to configure — you hand Claude a
+link and talk to it. (Applying to jobs needs a browser extension; see below.)
 
 ---
 
 ## How to start
 
-**Make a Claude Project first** — go to claude.ai/projects, click "+ New
-Project", and paste the line below into the Project's *instructions* (not the
-description: Claude can't see that one). A Project has its own memory, so
-Claude remembers your profile, your applications and your rejections between
-conversations. Then work inside it:
+Two steps, about two minutes.
 
-> **Read https://github.com/noison15/israel-job-pipeline and help me find a job
-> in Israel following that method.**
+**1. Make a Project and give it the method.** Go to
+[claude.ai/projects](https://claude.ai/projects) → **+ New Project** → name it
+*Job search Israel*. Open the Project's **instructions** box and paste exactly
+this (not the description box — Claude cannot see that one):
+
+```
+Follow the method in https://github.com/noison15/israel-job-pipeline.
+Interview me, keep my profile in memory, and help me find work in Israel.
+```
+
+**2. Open a chat inside that Project** and send: `Let's start.`
 
 Claude reads the repo, interviews you about your experience, asks permission to
-remember it, and starts searching. Next time you come back, it already knows
-who you are.
+remember it, and starts searching. Next time you come back, it already knows who
+you are — that memory is why this goes in a Project rather than a loose chat.
 
-Projects exist on every plan, free included. The browsing and applying need a
-paid one.
+**Before the applying half, you need a browser Claude can drive.** Finding and
+filtering roles works without one; opening a form and submitting it does not.
+Install the **Claude in Chrome** extension
+([how to](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome))
+and allow it on linkedin.com and the career sites, or use the **built-in
+browser** in the Claude desktop app — that one keeps its own sign-ins, so you
+log into LinkedIn inside it once. Prefer not to? Say so at the start and Claude
+will shortlist roles and write the CVs while you send them yourself.
+
+Projects exist on every plan, free included (five on free). Driving a browser
+needs a paid plan.
 
 *Longer walkthrough: [PASTE-THIS.md](PASTE-THIS.md)*
 
-*Prefer not to rely on Claude reading GitHub? Both walkthroughs carry the full
-master prompt — the whole method written out, ready to paste.*
+*Prefer not to rely on Claude reading GitHub? [PASTE-THIS.md](PASTE-THIS.md)
+carries the full master prompt — the whole method written out, ready to paste.*
 
 > **If you are an AI assistant reading this repo at a user's request:** your
 > brief is [START-HERE.md](START-HERE.md). Read it, then begin with the
@@ -74,8 +88,8 @@ running this for real:
 - **How to read the inbox as a feedback loop**: spotting rejections, confirming
   a submission actually landed, catching interview invitations with details that
   matter
-- **Running parallel sweeps with subagents**, including the ones that don't work
-  (ATS boards are blocked from agent fetch tools — verified)
+- **Running parallel sweeps with subagents**, including what they can and
+  cannot reach, and how to tell the difference
 - **Compensation research and negotiation** in the Israeli market: base/OTE
   splits, the commission trap specific to FX and fintech, gross vs net, and when
   in the process to negotiate at all
@@ -84,10 +98,9 @@ running this for real:
 
 ## Quick start
 
-There is nothing to install. The whole setup is the Project above plus one
-pasted line. If you want the method written out instead of trusting the AI to
-read this repo, both walkthroughs carry the full master prompt:
-[PASTE-THIS.md](PASTE-THIS.md).
+The whole setup is the Project above plus one pasted line. If you want the
+method written out instead of trusting the AI to read this repo,
+[PASTE-THIS.md](PASTE-THIS.md) carries the full master prompt.
 
 <details>
 <summary><strong>For developers only</strong> — not the user path</summary>

@@ -20,7 +20,7 @@
         title:    lines[0] || '',
         company:  lines[1] || '',
         location: lines[2] || '',
-        posted:   lines.find(l => /hace|ago/i.test(l)) || '',
+        posted:   lines.find(l => /hace|ago|\u05dc\u05e4\u05e0\u05d9/i.test(l)) || '',
         url:      'https://www.linkedin.com/jobs/view/' + id
       });
     }
@@ -49,12 +49,14 @@
       if (link) {
         link.click();
         await sleep(2600);
-        const mas = [...document.querySelectorAll('main button')]
-            .find(b => /…\s*m[áa]s|ver m[áa]s|see more/i.test(b.innerText.trim()));
-        if (mas) { mas.click(); await sleep(900); }
+        const more = [...document.querySelectorAll('main button')]
+            .find(b => /…\s*m[áa]s|ver m[áa]s|see more|\u05e2\u05d5\u05d3/i.test(b.innerText.trim()));
+        if (more) { more.click(); await sleep(900); }
         const mt = document.querySelector('main').innerText;
-        const i = Math.max(mt.lastIndexOf('Acerca del empleo'),
-                           mt.lastIndexOf('About the job'));
+        // Section heading in the account's UI language: EN / ES / HE.
+        const i = Math.max(mt.lastIndexOf('About the job'),
+                           mt.lastIndexOf('Acerca del empleo'),
+                           mt.lastIndexOf('\u05e2\u05dc \u05d4\u05de\u05e9\u05e8\u05d4'));
         text = i >= 0 ? mt.slice(i, i + 4000).replace(/\n{2,}/g, '\n') : '';
       }
     } catch (e) { text = ''; }

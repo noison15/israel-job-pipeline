@@ -142,8 +142,9 @@ These come from real mistakes. Keep them even when they feel rigid.
 
 ### 1. Discover
 `reference/sources.md` and `reference/search-queries.md`. Secret Tel Aviv first
-(it publishes the required Hebrew level on every ad), then LinkedIn for volume
-and freshness. Parallelise with subagents where it helps —
+(aimed at English speakers, so a far better base rate; the Hebrew level is
+usually in the ad text but is not a filterable field, and the site needs a
+browser), then LinkedIn for volume and freshness. Parallelise with subagents where it helps —
 `reference/subagents.md` for what they can and can't do.
 
 ### 2. Extract structured data, don't read by eye
@@ -155,13 +156,16 @@ With a shell where the files are:
 ```bash
 python3 tools/screen.py jobs.json
 ```
-Without one (the normal case for a claude.ai Project, because Claude's Python
-sandbox is separate from the user's files): apply the same rules by reading.
-`START-HERE.md` states every threshold in prose.
-Applies Hebrew (including ads written in Hebrew, detected by character density),
-location, a years cap (higher for sales), commission-only rejection, and
-cross-checks `seen.json`. Returns scored passes plus rejections with the exact
+The script applies Hebrew (per sentence, strictest verdict wins, including ads
+written in Hebrew detected by character density), location, a years cap (higher
+for sales, read from the requirements rather than a "nice to have" line),
+commission-only rejection, and cross-checks `seen.json` if it exists. It returns
+scored passes plus rejections with the exact
 reason — keep those.
+
+Without a shell (the normal case for a claude.ai Project, because Claude's
+Python sandbox is separate from the user's files): apply the same rules by
+reading. `START-HERE.md` states every threshold in prose.
 
 ### 4. Verify the original posting
 Open the real link. Dead-but-live-looking postings turn up daily.

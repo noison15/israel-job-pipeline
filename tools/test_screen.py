@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Hebrew-filter tests.
+"""Tests for the screening filter.
 
-The most damaging failure in this repo is a filter blind to negation:
-"Hebrew is not required" contains "required", and a loose pattern reads it as a
-requirement -- rejecting exactly the ads we are looking for, and contaminating
-the rejection analysis toward "it is all Hebrew".
+These call screen() itself. An earlier version of this file re-implemented the
+decision locally and tested the regexes instead -- it printed 19/19 green while
+the live filter passed an ad requiring native Hebrew, because the real decision
+order (commission -> Hebrew-language ad -> Hebrew requirement) was never run.
+A suite that cannot see the bug is worse than no suite.
+
+Two failure modes this guards against:
+  1. NEGATION BLINDNESS -- "Hebrew is not required" contains "required".
+  2. DOCUMENT-WIDE OVERRIDE -- one soft or negated mention anywhere in the ad
+     cancelling a hard requirement somewhere else.
 
 Usage: python3 tools/test_screen.py
 """
@@ -17,35 +23,74 @@ _PROFILE = {
                  "linkedin": "test", "city": "Tel Aviv"},
     "education": [["University", "BA", "2020"]],
     "rules": {"max_years_sales_role": 3, "max_years_other_role": 2,
-              "max_per_company": 2, "reject_commission_only": True,
-              "home_city": "Tel Aviv", "commute_ok": ["Tel Aviv"]},
+              "max_applications_per_company": 2, "reject_commission_only": True,
+              "location_regex": "israel|tel aviv|ramat gan",
+              "near_home_regex": "ramat gan|tel aviv"},
 }
 
-# Hebrew not required: these MUST pass.
-MUST_PASS = [
-    "Hebrew is not required for this role.",
-    "No Hebrew required. English native speaker wanted.",
-    "Hebrew not mandatory.",
-    "Hebrew is not a must.",
-    "You do not need Hebrew.",
-    "Hebrew: not needed, we work in English.",
-    "We work fully in English; Hebrew is not necessary.",
-    "Hebrew - advantage but not required.",
-    "Native English speaker required. Hebrew not needed.",
-    "Hebrew is a plus.",
-    "Conversational Hebrew is enough.",
-]
+BODY = ("We are a B2B SaaS company in Tel Aviv looking for a Sales Development "
+        "Representative to join our outbound team and book meetings. ")
 
-# Hebrew required: these MUST be rejected.
-MUST_BLOCK = [
-    "Fluent Hebrew required.",
-    "Hebrew - mother tongue level a must.",
-    "Hebrew: native.",
-    "High level Hebrew and English.",
-    "Business-level Hebrew required.",
-    "Hebrew mandatory for client calls.",
-    "Native-level English and Hebrew.",
-    "דרוש נציג מכירות דובר עברית",
+# (name, ad text, expected) -- expected is "pass" or "reject"
+CASES = [
+    # --- Hebrew NOT required: these MUST pass ---------------------------------
+    ("plain not required",        BODY + "Hebrew is not required for this role.", "pass"),
+    ("no Hebrew required",        BODY + "No Hebrew required. English native speaker wanted.", "pass"),
+    ("not mandatory",             BODY + "Hebrew not mandatory.", "pass"),
+    ("not a must",                BODY + "Hebrew is not a must.", "pass"),
+    ("do not need",               BODY + "You do not need Hebrew.", "pass"),
+    ("not needed, English",       BODY + "Hebrew: not needed, we work in English.", "pass"),
+    ("not necessary",             BODY + "We work fully in English; Hebrew is not necessary.", "pass"),
+    ("advantage not required",    BODY + "Hebrew - advantage but not required.", "pass"),
+    ("native English, no Hebrew", BODY + "Native English speaker required. Hebrew not needed.", "pass"),
+    ("Hebrew a plus",             BODY + "Hebrew is a plus.", "pass"),
+    ("conversational enough",     BODY + "Conversational Hebrew is enough.", "pass"),
+    ("fluent ENGLISH only",       BODY + "Fluent English required. Hebrew is a plus.", "pass"),
+    ("basic Hebrew",              BODY + "Basic Hebrew is fine for this team.", "pass"),
+
+    # --- Hebrew required: these MUST be rejected -------------------------------
+    ("fluent required",           BODY + "Fluent Hebrew required.", "reject"),
+    ("mother tongue a must",      BODY + "Hebrew - mother tongue level a must.", "reject"),
+    ("mother tongue bare",        BODY + "Hebrew - mother tongue.", "reject"),
+    ("native bare",               BODY + "Hebrew: native.", "reject"),
+    ("high level both",           BODY + "High level Hebrew and English.", "reject"),
+    ("high level after",          BODY + "Hebrew - high level. English - high level.", "reject"),
+    ("business level",            BODY + "Business-level Hebrew required.", "reject"),
+    ("mandatory",                 BODY + "Hebrew mandatory for client calls.", "reject"),
+    ("native-level both",         BODY + "Native-level English and Hebrew.", "reject"),
+    ("must conduct calls in",     BODY + "Must be able to conduct sales calls in Hebrew.", "reject"),
+
+    # --- The override bug: hard requirement AND a soft/negated mention ---------
+    ("native req + 'no Hebrew lessons' perk",
+     BODY + "Requirements: 2 years of B2B sales experience, Hebrew at a native "
+            "level and excellent English. Benefits: no Hebrew lessons needed, "
+            "gym membership.", "reject"),
+    ("fluent req + advantage elsewhere",
+     BODY + "Fluent Hebrew required. Hebrew is an advantage for this team.", "reject"),
+    ("fluent req + 'no Hebrew course' perk",
+     BODY + "Requirements: Fluent Hebrew and English. Perks: hybrid work, and "
+            "no Hebrew course required.", "reject"),
+
+    # --- Hebrew-script ads and markers ----------------------------------------
+    ("Hebrew-script mandatory marker",
+     BODY + "Requirements: Hebrew חובה, English good.", "reject"),
+    ("ad written in Hebrew",
+     "דרוש נציג מכירות "
+     "דובר עברית לחברה "
+     "בתל אביב. התפקיד "
+     "כולל שיחות יוצאות "
+     "ועבודה מול לקוחות.", "reject"),
+
+    # --- Years: the floor of what is REQUIRED, not the smallest number present -
+    ("6+ required, 2 nice to have",
+     BODY + "Requirements: 6+ years of experience selling enterprise software. "
+            "Nice to have: 2 years in fintech.", "reject"),
+    ("2 years required",          BODY + "Requirements: 2 years of B2B sales experience.", "pass"),
+
+    # --- Other hard filters ----------------------------------------------------
+    ("commission only percent",   BODY + "100 percent commission, uncapped.", "reject"),
+    ("commission only symbol",    BODY + "100% commission, no base salary.", "reject"),
+    ("empty description",         "", "reject"),
 ]
 
 
@@ -62,28 +107,22 @@ def load():
     return m
 
 
-def blocked(m, txt):
-    return bool(m.HEB_BLOCK.search(txt)) and not (
-        m.HEB_OK.search(txt) or m.HEB_NO_NEED.search(txt))
-
-
 def main():
     m = load()
     fails = []
-    for t in MUST_PASS:
-        if blocked(m, t):
-            fails.append(("rejected an ad with NO Hebrew requirement", t))
-    for t in MUST_BLOCK:
-        if not blocked(m, t):
-            fails.append(("let through an ad that DOES require Hebrew", t))
+    for name, text, expected in CASES:
+        score, why = m.screen({"text": text, "title": "Sales Development Representative",
+                               "location": "Tel Aviv, Israel", "company": "Example Ltd"})
+        got = "reject" if score is None else "pass"
+        if got != expected:
+            fails.append((name, expected, got, why))
 
-    total = len(MUST_PASS) + len(MUST_BLOCK)
     if fails:
-        print("FAILURES: %d of %d\n" % (len(fails), total))
-        for why, t in fails:
-            print("  %s\n    %s\n" % (why, t))
+        print("FAILURES: %d of %d\n" % (len(fails), len(CASES)))
+        for name, exp, got, why in fails:
+            print("  %-42s expected %-6s got %-6s  (%s)" % (name, exp, got, why))
         return 1
-    print("OK - %d/%d cases. The filter is not blind to negation." % (total, total))
+    print("OK - %d/%d cases via screen() itself." % (len(CASES), len(CASES)))
     return 0
 
 

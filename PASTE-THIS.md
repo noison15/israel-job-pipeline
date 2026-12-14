@@ -36,7 +36,6 @@ back. Without it you start from scratch each conversation.
 ```
 Follow the method in https://github.com/noison15/israel-job-pipeline.
 Interview me, keep my profile in memory, and help me find work in Israel.
-Talk to me in English.
 ```
 
 5. On the Project's page, find **Memory**. Leave **"Use account memory"**
@@ -46,8 +45,6 @@ Talk to me in English.
 
 Projects work on every plan, free included (free accounts get five). The
 browsing and applying still need a paid plan.
-
-Now open a conversation **inside that Project** and start.
 
 ---
 
@@ -68,7 +65,8 @@ what you're asking for — use the full prompt below instead.
 
 ## The full prompt
 
-Copy everything inside the box and paste it into a new Claude conversation.
+Copy everything inside the box and paste it into a conversation **inside that
+Project** — not a loose chat.
 
 ```
 You're going to help me find a job in Israel. I work in English and my Hebrew
@@ -119,8 +117,10 @@ Don't invent anything. If you're missing something, ask me.
 - Record every rejection WITH THE EXACT LINE that disqualified me.
 
 === STEP 3: WHERE TO SEARCH ===
-Best first: jobs.secrettelaviv.com — it publishes the required Hebrew level on
-every ad. Then LinkedIn Jobs (filter by last 24–72h, sort by newest). Then
+Best first: jobs.secrettelaviv.com — aimed at English speakers, so far more of
+its ads are open to you. The Hebrew level is usually stated in the ad text, but
+it is NOT a field you can filter on, and the site needs a browser: a plain fetch
+returns almost nothing. Then LinkedIn Jobs (filter by last 24–72h, sort by newest). Then
 nbn.org.il/jobboard and janglo.net. Always verify on the company's own careers
 page. Skip AllJobs (paywalled) and Drushim (Hebrew).
 If I have a second native language, search for it by name — "Spanish speaker",
@@ -129,10 +129,12 @@ reason they hire, and I compete against very few people.
 
 === STEP 4: THE TRACKER ===
 Set me up a tracker I can open and read — a spreadsheet. One row per
-application: company, role (linked), status, location, date posted, years
-required, language requirement quoted, why it fits, what's missing, which CV
-went out, next action. A second tab for everything rejected before applying,
-with the exact disqualifying line. Keep it updated.
+application, with these columns in this order: Tier, Score, Company, Role
+(linked), URL, Status, Location, Posted, Experience required, Language
+requirement, Why it fits, Gaps, CV version, Next action. Leave Score blank if
+you cannot compute it. Add a second tab for everything ruled out before
+applying, with the exact disqualifying line, and a third for a running summary.
+Keep all three updated.
 
 === STEP 5: TELL ME HOW TO USE YOU ===
 When setup is done, tell me what you saved, and give me the exact sentences
@@ -192,8 +194,8 @@ should disclose up front.
 
 ## If something breaks
 
-Paste it the error with "this failed, fix it". That is the fastest route and you
-don't need to understand what went wrong.
+Paste the error in and add "this failed, fix it". That is the fastest route and
+you don't need to understand what went wrong.
 
 ---
 
