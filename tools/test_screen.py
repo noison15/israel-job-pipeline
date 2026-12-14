@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Tests del filtro de hebreo / Hebrew-filter tests.
+"""Hebrew-filter tests.
 
-El fallo que mas dano hace en este repo es un filtro ciego a las negaciones:
-"Hebrew is not required" contiene "required", y un patron suelto lo da por
-exigencia -- descartando justo los avisos que buscamos, y contaminando el
-analisis de rechazos hacia "todo pide hebreo".
+The most damaging failure in this repo is a filter blind to negation:
+"Hebrew is not required" contains "required", and a loose pattern reads it as a
+requirement -- rejecting exactly the ads we are looking for, and contaminating
+the rejection analysis toward "it is all Hebrew".
 
-Uso: python3 tools/test_screen.py
+Usage: python3 tools/test_screen.py
 """
 import importlib.util, json, os, sys, tempfile
 
@@ -21,7 +21,7 @@ _PROFILE = {
               "home_city": "Tel Aviv", "commute_ok": ["Tel Aviv"]},
 }
 
-# No exigen hebreo: TIENEN que pasar. / Hebrew not required: MUST pass.
+# Hebrew not required: these MUST pass.
 MUST_PASS = [
     "Hebrew is not required for this role.",
     "No Hebrew required. English native speaker wanted.",
@@ -36,7 +36,7 @@ MUST_PASS = [
     "Conversational Hebrew is enough.",
 ]
 
-# Exigen hebreo: TIENEN que descartarse. / Hebrew required: MUST be rejected.
+# Hebrew required: these MUST be rejected.
 MUST_BLOCK = [
     "Fluent Hebrew required.",
     "Hebrew - mother tongue level a must.",
@@ -72,18 +72,18 @@ def main():
     fails = []
     for t in MUST_PASS:
         if blocked(m, t):
-            fails.append(("descarto un aviso SIN exigencia de hebreo", t))
+            fails.append(("rejected an ad with NO Hebrew requirement", t))
     for t in MUST_BLOCK:
         if not blocked(m, t):
-            fails.append(("dejo pasar un aviso CON exigencia de hebreo", t))
+            fails.append(("let through an ad that DOES require Hebrew", t))
 
     total = len(MUST_PASS) + len(MUST_BLOCK)
     if fails:
-        print("FALLOS / FAILURES: %d de %d\n" % (len(fails), total))
+        print("FAILURES: %d of %d\n" % (len(fails), total))
         for why, t in fails:
             print("  %s\n    %s\n" % (why, t))
         return 1
-    print("OK - %d/%d casos. El filtro no es ciego a las negaciones." % (total, total))
+    print("OK - %d/%d cases. The filter is not blind to negation." % (total, total))
     return 0
 
 

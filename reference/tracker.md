@@ -10,7 +10,7 @@ artifact). `tools/tracker_template.csv` is a starting point.
 
 ---
 
-## Sheet 1: Vacantes / Openings
+## Sheet 1: Openings
 
 One row per application. Columns:
 
@@ -31,16 +31,16 @@ One row per application. Columns:
 | **Next action** | Date sent, how, what was answered to screening questions, when to follow up |
 
 ### Status values
-`Por revisar` → `Preparando` → `Listo para enviar` → `Postulado` →
-`Entrevista` → `Oferta` / `Rechazado` / `Descartada`
+`To review` → `Preparing` → `Ready to send` → `Applied` →
+`Interview` → `Offer` / `Rejected` / `Ruled out`
 
-Keeping `Descartada` distinct from `Rechazado` matters: one is the candidate's
+Keeping `Ruled out` distinct from `Rejected` matters: one is the candidate's
 decision, the other is the employer's. They mean different things when you look
 back for patterns.
 
 ---
 
-## Sheet 2: Descartadas / Rejected before applying
+## Sheet 2: Ruled out (before applying)
 
 Everything that was screened out, **with the exact disqualifying line quoted**.
 
@@ -53,7 +53,7 @@ search.
 |---|---|
 | Company | |
 | Role | Linked |
-| Status | `Descartada` |
+| Status | `Ruled out` |
 | Reason | **The quoted line.** "Fluency in Hebrew and English" beats "needs Hebrew" |
 
 ---

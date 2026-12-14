@@ -1,13 +1,10 @@
-// Pegar en javascript_tool sobre una pagina de resultados de LinkedIn Jobs.
 // Paste into javascript_tool on a LinkedIn Jobs results page.
-//
-// Devuelve JSON listo para tools/screen.py.
 // Returns JSON ready for tools/screen.py.
 //
-// La lista de LinkedIn esta VIRTUALIZADA: los nodos salen del DOM al hacer
-// scroll, asi que hay que acumular mientras se baja, no consultar al final.
-// El selector estable es componentkey; a[href*="/jobs/view/"] solo devuelve
-// lo que esta visible en ese instante. Ver reference/linkedin.md.
+// LinkedIn's list is VIRTUALISED: nodes leave the DOM as you scroll, so you
+// must accumulate while scrolling rather than query once at the end. The stable
+// selector is componentkey; a[href*="/jobs/view/"] only returns what is visible
+// at that instant. See reference/linkedin.md.
 (async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const CARD = '[componentkey^="job-card-component-ref-"]';
@@ -29,7 +26,7 @@
     }
   };
 
-  // Scroll del panel de resultados, acumulando en cada paso.
+  // Scroll the results panel, accumulating at every step.
   const sc = [...document.querySelectorAll('div')]
       .filter(d => d.scrollHeight > d.clientHeight + 150 && d.clientHeight > 250)
       .sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
@@ -40,8 +37,8 @@
     grab();
   }
 
-  // Abrir cada tarjeta para leer la descripcion. Si una no abre, se devuelve
-  // igual con text:"" en vez de perderla -- el agente la abre a mano.
+  // Open each card to read the description. If one won't open it is still
+  // returned with text:"" rather than dropped -- the agent opens that one by hand.
   const out = [];
   for (const [id, meta] of seen) {
     let text = '';

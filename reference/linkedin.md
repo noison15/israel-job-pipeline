@@ -1,57 +1,58 @@
-# Automatizar LinkedIn Jobs
+# Automating LinkedIn Jobs
 
-Requiere el navegador con la sesión de la persona ya iniciada.
+Needs a browser with the person's own session already signed in.
 
-**Menús y desplegables exigen eventos de ratón reales.** Los `.click()` y
-`dispatchEvent` sintéticos no los abren — comprobado intentando borrar CVs
-guardados desde el menú de tres puntos. Para *navegar* (abrir una tarjeta de
-vacante) el `.click()` sintético sí suele funcionar, y `tools/extract_linkedin.js`
-lo usa con un `try` por si falla. Si necesitas abrir un menú, usa el `computer`
-con coordenadas, no JavaScript.
+**Menus and dropdowns require real mouse events.** Synthetic `.click()` and
+`dispatchEvent` do not open them — confirmed while trying to delete saved CVs
+from the three-dot menu. For *navigation* (opening a job card) a synthetic
+`.click()` usually does work, and `tools/extract_linkedin.js` uses one inside a
+`try` in case it doesn't. If you need to open a menu, use the `computer` tool
+with coordinates, not JavaScript.
 
-## Extraer resultados
+## Extracting results
 
-La lista está virtualizada: `a[href*="/jobs/view/"]` sólo devuelve los nodos
-visibles. El selector estable es el atributo `componentkey`:
+The list is virtualised: `a[href*="/jobs/view/"]` only returns the nodes
+currently visible. The stable selector is the `componentkey` attribute:
 
 ```js
 document.querySelectorAll('[componentkey^="job-card-component-ref-"]')
-// el id de la vacante va al final: job-card-component-ref-4500838100
+// the job id is the suffix: job-card-component-ref-4500838100
 ```
 
-`tools/extract_linkedin.js` hace scroll acumulando ids y devuelve JSON listo para
-`tools/screen.py`.
+Nodes leave the DOM as you scroll, so **accumulate while scrolling** instead of
+querying once at the end. `tools/extract_linkedin.js` does this and returns JSON
+ready for `tools/screen.py`.
 
-## Leer las descripciones sin reventar el contexto
+## Reading descriptions without blowing up the context
 
-Volcar la descripción entera de 25 vacantes son ~100 KB inservibles. Extrae sólo
-las frases que deciden: años, idiomas, estructura de comisión.
+Dumping 25 full job descriptions is ~100 KB of unusable text. Pull only the
+deciding sentences: years, languages, commission structure.
 
 ```js
 const re = /(\d+\s*\+?\s*(?:-\s*\d+)?\s*(?:years|yrs)|hebrew|spanish|english|native|fluen|commission|base salary)/i;
 ```
 
-Procesa en lotes de 6-7 vacantes por llamada: abrir cada tarjeta cuesta ~2,5 s y
-las ejecuciones largas se cortan por timeout. Guarda el progreso en `window` con
-un índice para poder reanudar.
+Work in batches of 6-7 postings per call: opening each card costs ~2.5s and long
+runs get cut off by timeout. Keep progress in `window` with an index so you can
+resume.
 
 ## Easy Apply
 
-El modal es el `div` cuyo `innerText` empieza por "Aplicar a " (o "Apply to") y
-contiene el contador de páginas. De los varios que coinciden, el bueno es el más
-corto.
+The modal is the `div` whose `innerText` starts with "Apply to " (or the
+equivalent in the account's language) and contains the page counter. Several
+nodes match; the right one is the shortest.
 
-Flujo: Siguiente → Siguiente → Revisar → Enviar solicitud. Los botones son
-exactamente `Siguiente`, `Revisar`, `Enviar solicitud` (o sus equivalentes en
-inglés según el idioma de la cuenta).
+Flow: Next → Next → Review → Submit application. The buttons are labelled in the
+**account's interface language**, not the ad's — a Spanish-language account
+shows `Siguiente`, `Revisar`, `Enviar solicitud`. Match on either.
 
-**Subir el CV correcto es el punto crítico.** LinkedIn guarda todos los CVs
-anteriores y los muestra con el mismo nombre de archivo. Sube el nuevo y
-**verifica que el seleccionado sea el de hoy** comprobando la fecha que aparece
-junto al primero de la lista. Subir el CV de otra empresa es el error más fácil y
-más caro de todo el pipeline.
+**Uploading the right CV is the critical point.** LinkedIn keeps every previous
+CV and displays them all with the same filename. Upload the new one and **verify
+the selected entry is today's** by checking the date shown next to the first
+item in the list. Submitting another company's CV is the easiest and most
+expensive mistake in this whole pipeline.
 
-Para inyectar el archivo sin diálogo del sistema, intercepta el click del input:
+To inject the file without a system dialog, intercept the input's click:
 
 ```js
 const orig = HTMLInputElement.prototype.click;
@@ -68,8 +69,8 @@ HTMLInputElement.prototype.click = function () {
 };
 ```
 
-## Preguntas de criba
+## Screening questions
 
-Respóndelas con la verdad, siempre, aunque la verdad descalifique. Si no sabes el
-dato (años exactos, expectativa salarial, disponibilidad), **pregunta a la
-persona en vez de inventarlo**.
+Answer them truthfully, always, even when the truth disqualifies. If you don't
+know the answer (exact years, salary expectation, availability), **ask the
+person instead of inventing it**.
